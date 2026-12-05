@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mitra Saumitra — Author & Literary Publishing Website
+
+Official bilingual (English & Hindi) Next.js + TypeScript + Supabase website for **Saumitra Saxena (सौमित्र)** — poet, storyteller, novelist, and research scientist.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`) + scoped editorial page stylesheets
+- **Forms & Validation:** React Hook Form, Zod
+- **Rich Text CMS:** Tiptap (`@tiptap/react`)
+- **Backend:** Supabase (PostgreSQL, Authentication, Storage, Row Level Security)
+- **SEO:** Next.js Metadata API, `sitemap.ts`, `robots.ts`, `hreflang`, Open Graph, JSON-LD
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure Environment Variables:**
+   Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+   SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+   NEXT_PUBLIC_SITE_URL=https://mitrasaumitra.com
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Set Up Supabase Database:**
+   - Run `supabase/migrations/001_initial_schema.sql` in the Supabase SQL Editor.
+   - Run `supabase/seed.sql` to create initial blog categories (`Science Blog`, `Literature Blog`), default author, and site settings.
+   - Create an admin user in Supabase Authentication and insert their `user_id` into `public.user_roles` with `role = 'admin'`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Run Development Server:**
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. **Typecheck, Lint & Production Build:**
+   ```bash
+   npx tsc --noEmit
+   npm run lint
+   npm run build
+   npm start
+   ```
 
-## Learn More
+## Routes Overview
 
-To learn more about Next.js, take a look at the following resources:
+- **Public (English):** `/`, `/about-us`, `/books`, `/books/[slug]`, `/amar-chitra`, `/sabse-pahle-sandesh`, `/ek-swapnadrashta-ka-romanticism`, `/mitra`, `/i-like-to-wash-my-face-with-seawater`, `/kahin-door-jakar`, `/poetry`, `/poetry/[slug]`, `/audiobooks`, `/videos`, `/travels`, `/travels/[slug]`, `/blogs`, `/blogs/[slug]`, `/science-blog`, `/literature-blog`, `/contact`, `/privacy-policy`
+- **Public (Hindi):** `/hi/...` mirrors all public routes with localized UI, Devanagari typography, and `hreflang` metadata.
+- **Admin CMS:** `/admin-login`, `/admin`, `/admin/blogs`, `/admin/categories`, `/admin/tags`, `/admin/authors`, `/admin/books`, `/admin/poetry`, `/admin/stories`, `/admin/audiobooks`, `/admin/videos`, `/admin/travels`, `/admin/media`, `/admin/visitors-book`, `/admin/comments`, `/admin/subscribers`, `/admin/seo`, `/admin/settings`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/(website)/` — Public bilingual App Router pages (`/` and `/hi/...`)
+- `src/app/admin/` & `src/app/(admin-auth)/` — Admin CMS routes
+- `src/components/website/` — Shared `Header`, `Footer`, `SocialIcons`, and page views (`pages/`)
+- `public/assets/` — Static media, audio samples, and interactive page scripts (`home`, `amarchitra`, `sandesh`, `audiobooks`, `journeys`, `swapnadrashta`, `books`)
+- `supabase/` — Database schema migrations and seed data
