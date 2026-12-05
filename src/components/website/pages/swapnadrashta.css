@@ -1,0 +1,561 @@
+/* scoped:.ss-swap */
+/* ═══════════════════════════════════════════════════════════════
+   EK SWAPNADRASHTA KA ROMANTICISM — mitrasaumitra.com · "The red veil" / लाल ओढ़नी
+   ONE bilingual page (Hindi + English) — and Option B, two one-language pages (rules marked [data-fixed]). The palette is Safdar Shami's painting: oxblood, near-black, warm skin shadow,
+   one gold accent (the bindi). Long reading sections are on paper with ink, so the poem reads comfortably.
+   SOURCE FILE (unscoped). Do not link this file — run
+     python3 scope_css.py swap_src.css ../Website/assets/swapnadrashta/swap.css
+   which prefixes every rule with .ss-swap (:root/body → the wrapper div; .no-js/.js/.fx/.playing/.mini-on and
+   [data-lang=…] are on the wrapper itself). Never "home": WordPress puts class="home" on <body> on the front page.
+   Keyframes are named ss-swap-…; element ids in the page all start with sw-.
+   Mobile-first: base = phones; 600px = small tablets; 900px = two columns (spec §1); 1100px = full top-bar nav.
+   Buttons and button-like links are written as a.x / button.x so that they out-rank theme rules such as
+   ".elementor-kit-N a" (0,1,1) / ".elementor-kit-N button:hover" (0,2,1).
+   Lessons kept from the earlier pages: overflow:clip (never hidden) near anything sticky; line-height ≥ 1.5 for
+   Devanagari inside any box that clips; lang= on every mixed-language span; touch-action:pan-y on seek bars;
+   env(safe-area-inset-bottom) on the fixed mini-player; the optional top bar is static (the hero never assumes its height).
+   ═══════════════════════════════════════════════════════════════ */
+div.ss-swap{
+  --night:#120807; --ox:#3a0d0a; --crimson:#7a1712; --red:#a8261b; --bone:#f2e9df; --rose:#c9a49a; --gold:#d4a94e;
+  --paper:#f6f0e8; --ink:#1d1512;
+  /* derived (same hues): body ink on paper, muted labels on paper, a lighter card, hairlines, bone 2nd text on dark */
+  --ink-2:#3d2f2a; --muted:#6a554c; --light:#fbf8f3; --wall:#efe5d9; --line:#e3d6c8; --bone-2:#dccfc3;
+  --hi-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari","Devanagari Sangam MN",serif;
+  --hi-body:"Noto Serif Devanagari","Kohinoor Devanagari","Devanagari MT",serif;
+  --en-display:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  --en-body:"EB Garamond",Georgia,"Times New Roman",serif;
+  --gut:20px;
+  /* section theme (paper by default) */
+  --fg:var(--ink); --fg2:var(--ink-2); --mut:var(--muted); --acc:var(--crimson); --sub:var(--crimson); --hair:var(--line);
+}
+div.ss-swap, .ss-swap *{box-sizing:border-box;margin:0;padding:0}
+
+/* the wrapper */
+div.ss-swap{background:var(--night);color:var(--ink);font-family:var(--hi-body);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;
+  text-align:left;position:relative;overflow-x:clip;font-weight:400;letter-spacing:normal;word-spacing:normal;text-transform:none;
+  text-rendering:optimizeLegibility}
+@media (min-width:900px){div.ss-swap{font-size:18px}}
+
+/* theme-proofing: element-level resets at the weight of ".entry-content p" (the stylesheet loads later, so it wins) */
+.ss-swap p, .ss-swap h1, .ss-swap h2, .ss-swap h3, .ss-swap h4, .ss-swap ul, .ss-swap ol, .ss-swap li, .ss-swap figure, .ss-swap figcaption, .ss-swap blockquote, .ss-swap nav, .ss-swap header, .ss-swap footer, .ss-swap main, .ss-swap section, .ss-swap article, .ss-swap details, .ss-swap summary{margin:0;padding:0;border:0;background:none}
+.ss-swap h1, .ss-swap h2, .ss-swap h3, .ss-swap h4{font-weight:400;letter-spacing:normal;text-transform:none;color:inherit;font-family:var(--hi-display);line-height:1.5}
+.ss-swap ul, .ss-swap ol{list-style:none}
+.ss-swap li::before, .ss-swap li::marker{content:none}
+.ss-swap blockquote{quotes:none;font-style:normal}
+.ss-swap blockquote::before, .ss-swap blockquote::after, .ss-swap q::before, .ss-swap q::after{content:none}
+.ss-swap cite{font-style:normal}
+.ss-swap img{max-width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none}
+.ss-swap svg{display:inline-block;vertical-align:middle;overflow:visible}
+.ss-swap a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;box-shadow:none;transition:color .2s ease}
+.ss-swap a:hover, .ss-swap a:focus{color:inherit}
+.ss-swap button{font:inherit;color:inherit;cursor:pointer;text-transform:none;letter-spacing:inherit;line-height:inherit;text-shadow:none;margin:0;-webkit-appearance:none;appearance:none}
+.ss-swap i{font-style:italic}
+.ss-swap time{font:inherit}
+.ss-swap summary{list-style:none;cursor:pointer}
+.ss-swap summary::-webkit-details-marker{display:none}
+.ss-swap summary::marker{content:none}
+.ss-swap [lang=en]{font-family:var(--en-body)}
+.ss-swap [lang=hi]{font-family:var(--hi-body)}
+.ss-swap [hidden]{display:none!important}
+.ss-swap :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ss-swap .th-paper :focus-visible{outline-color:var(--ink)}
+.ss-swap .wrap{max-width:1400px;margin:0 auto;padding:0 var(--gut);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.ss-swap section{position:relative}
+.ss-swap .sec{padding:76px 0}
+@media (min-width:600px){div.ss-swap{--gut:36px}}
+@media (min-width:900px){div.ss-swap{--gut:48px} .ss-swap .sec{padding:112px 0}}
+@media (min-width:1200px){.ss-swap .sec{padding:128px 0}}
+
+/* section themes */
+.ss-swap .th-paper{background:var(--paper);color:var(--ink);--fg:var(--ink);--fg2:var(--ink-2);--mut:var(--muted);--acc:var(--crimson);--sub:var(--crimson);--hair:var(--line)}
+.ss-swap .th-ox{background:var(--ox);color:var(--bone);--fg:var(--bone);--fg2:var(--bone-2);--mut:var(--rose);--acc:var(--gold);--sub:var(--rose);--hair:rgba(242,233,223,.18)}
+.ss-swap .th-night{background:var(--night);color:var(--bone);--fg:var(--bone);--fg2:var(--bone-2);--mut:var(--rose);--acc:var(--gold);--sub:var(--rose);--hair:rgba(242,233,223,.16)}
+.ss-swap .th-ox :focus-visible, .ss-swap .th-night :focus-visible{outline-color:var(--gold)}
+
+/* ── bilingual model (spec §1) ─────────────────────────────── */
+/* the switch hides the other language's PROSE only (.pr); headings and .parallel poem excerpts never hide */
+div.ss-swap[data-lang=hi] .pr .en, div.ss-swap[data-lang=hi] .pr .bi-sep{display:none}
+div.ss-swap[data-lang=en] .pr .hi, div.ss-swap[data-lang=en] .pr .bi-sep{display:none}
+/* navigation labels (top bar / footer / menu button): Hindi, or English in the English mode */
+.ss-swap .pr.nv .en, .ss-swap .pr.nv .bi-sep{display:none}
+div.ss-swap[data-lang=en] .pr.nv .en{display:inline}
+div.ss-swap[data-lang=en] .pr.nv .hi{display:none}
+.ss-swap .bi-sep{opacity:.7}
+/* prose blocks: phones (and .pr-stack everywhere) stack Hindi over English, a hairline and a tiny language tag between */
+.ss-swap .pr-b > .en{font-family:var(--en-body)}
+div.ss-swap[data-lang=both] .pr-b > .en{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair)}
+div.ss-swap[data-lang=both] .pr-b:not(.notag) > .hi::before, div.ss-swap[data-lang=both] .pr-b:not(.notag) > .en::before{display:block;margin-bottom:6px;
+  font-family:var(--en-body);font-style:normal;font-weight:500;font-size:.7rem;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+div.ss-swap[data-lang=both] .pr-b:not(.notag) > .hi::before{content:"\0939\093F\0902\0926\0940";content:"\0939\093F\0902\0926\0940" / "";
+  font-family:var(--hi-body);font-size:.8rem;letter-spacing:.04em;text-transform:none;line-height:1.7}
+div.ss-swap[data-lang=both] .pr-b:not(.notag) > .en::before{content:"English";content:"English" / ""}
+div.ss-swap[data-lang=both] .pr-b.notag > .en{margin-top:12px;padding-top:0;border-top:0}
+@media (min-width:900px){
+  /* desktop, both languages: side by side, Hindi left, English right, a hairline in the gap */
+  div.ss-swap[data-lang=both] .pr-b:not(.pr-stack){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  div.ss-swap[data-lang=both] .pr-b:not(.pr-stack) > .en{margin:0 0 0 -28px;padding:0 0 0 28px;border-top:0;border-left:1px solid var(--hair)}
+  div.ss-swap[data-lang=both] .pr-b:not(.pr-stack) > .hi::before, div.ss-swap[data-lang=both] .pr-b:not(.pr-stack) > .en::before{content:none}
+}
+/* two-line pairs (captions, book lines): Hindi on one line, English on the next — no " · " between them */
+.ss-swap .two > .hi, .ss-swap .two > .en{display:block}
+.ss-swap .two > .bi-sep{display:none}
+/* a title in <i> inside an italic English line goes roman */
+.ss-swap .cap .en i, .ss-swap .hero .lead .en i, .ss-swap .tl-note .en i, .ss-swap .q .en i, .ss-swap .pv.en i, .ss-swap .blurb i{font-style:normal}
+/* one language: a single readable column */
+div.ss-swap[data-lang=hi] .pr-b, div.ss-swap[data-lang=en] .pr-b{display:block}
+.ss-swap .pr-b p + p{margin-top:.9em}
+
+/* ── headings ──────────────────────────────────────────────── */
+.ss-swap .h2{color:var(--fg)}
+.ss-swap .h2 .hi{display:block;font-family:var(--hi-display);font-size:clamp(2.05rem,6.4vw,3.2rem);line-height:1.5}
+.ss-swap .h2 .en{display:block;margin-top:2px;font-family:var(--en-display);font-style:italic;font-weight:500;font-size:clamp(1.3rem,3.4vw,1.75rem);line-height:1.25;color:var(--sub);letter-spacing:.005em}
+.ss-swap .h3{color:var(--fg)}
+.ss-swap .h3 .hi{font-family:var(--hi-display);font-size:1.3rem;line-height:1.6}
+.ss-swap .h3 .en{font-family:var(--en-display);font-style:italic;font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--sub)}
+.ss-swap .sec-head{margin-bottom:44px}
+.ss-swap .sec-head .pr{margin-top:22px;max-width:62rem;font-size:1.04rem;color:var(--fg2)}
+.ss-swap .sec-head .pr .en{font-size:1.14rem;line-height:1.6}
+@media (min-width:900px){.ss-swap .sec-head{margin-bottom:64px}}
+.ss-swap .arr{display:inline-block;font-family:var(--en-body);font-style:normal;transition:transform .25s ease}
+.ss-swap a:hover .arr, .ss-swap a:focus-visible .arr{transform:translateY(2px)}
+.ss-swap p.more{margin-top:28px;font-size:1rem;line-height:1.6}
+.ss-swap p.more a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;font-weight:500;color:var(--fg);text-decoration:none}
+.ss-swap p.more a .pr{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.ss-swap p.more a .en{font-size:1.08rem}
+.ss-swap p.more a:hover{color:var(--acc)}
+.ss-swap p.more a:hover .arr, .ss-swap p.more a:focus-visible .arr{transform:translateX(3px)}
+
+/* ── TOP BAR (preview only; data-optional) ─────────────────── */
+.ss-swap .topbar{position:relative;z-index:20;background:var(--night);color:var(--bone);border-bottom:1px solid rgba(242,233,223,.1)}
+.ss-swap .topbar .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px;max-width:none}
+.ss-swap a.logo{display:inline-block;padding:10px 0;font-family:var(--en-body);font-style:italic;font-size:1.2rem;text-decoration:none;white-space:nowrap;color:var(--bone);line-height:1.2}
+.ss-swap .logo b{font-weight:500;color:var(--gold)}
+.ss-swap .logo .ln-x{display:none}
+@media (min-width:400px){.ss-swap .logo .ln-x{display:inline}}
+.ss-swap button.menu-btn{display:inline-flex;align-items:center;margin-left:auto;background:none;border:1px solid rgba(242,233,223,.5);color:var(--bone);border-radius:30px;padding:4px 16px;min-height:42px;font-size:.92rem;line-height:1.6;box-shadow:none}
+.ss-swap button.menu-btn:hover, .ss-swap button.menu-btn:focus{background:rgba(242,233,223,.1);color:var(--bone)}
+.ss-swap .topnav{display:none;position:absolute;top:58px;left:16px;right:16px;flex-direction:column;background:rgba(18,8,7,.98);border:1px solid rgba(212,169,78,.4);border-radius:8px;padding:8px 0;z-index:30;font-size:.98rem;line-height:1.6}
+.ss-swap .topnav.open{display:flex}
+.ss-swap .topnav a{text-decoration:none;padding:10px 22px;color:var(--bone)}
+.ss-swap .topnav a:hover{color:var(--gold)}
+.ss-swap .topnav .en{font-size:1.06rem}
+div.ss-swap.no-js .topnav{display:flex;position:static;flex-wrap:wrap}
+div.ss-swap.no-js button.menu-btn{display:none}
+@media (max-width:1099.98px){
+  div.ss-swap.no-js .topbar .wrap{flex-wrap:wrap}
+  div.ss-swap.no-js .topnav{order:3;flex:1 0 100%;flex-direction:row;gap:0 18px;background:none;border:0;border-radius:0;padding:0 0 8px;margin:0}
+  div.ss-swap.no-js .topnav a{display:inline-flex;align-items:center;min-height:40px;padding:4px 0}
+}
+@media (min-width:1100px){
+  .ss-swap button.menu-btn{display:none}
+  .ss-swap .topnav{display:flex;position:static;flex-direction:row;gap:clamp(14px,1.6vw,26px);background:none;border:0;padding:0;margin-left:auto;font-size:.94rem}
+  .ss-swap .topnav a{padding:8px 0;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+}
+
+/* ── 4.1 HERO ──────────────────────────────────────────────── */
+/* phones (< 600 px): the switch, the kicker + h1, the painting (capped at min(100vw, 52vh) so the title and the painting
+   share the first screen even under a ~70 px theme header), then the lead and buttons; 600–899 px: the switch, the
+   painting, the words; desktop: words left, the square painting right, as large as the window allows.
+   The hero never assumes the height of the (optional) top bar. */
+.ss-swap .hero{background:var(--night);background:radial-gradient(130% 95% at 78% 42%,#3a0d0a 0%,#2a0b09 42%,#120807 100%);color:var(--bone)}
+.ss-swap .hero-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"sw" "ttl" "fig" "txt";max-width:1400px;margin:0 auto;padding:148px var(--gut) 64px}
+.ss-swap .hero-ttl{grid-area:ttl;padding-bottom:22px}
+.ss-swap .lswitch{grid-area:sw;justify-self:start;display:inline-flex;gap:2px;padding:3px;margin-bottom:18px;border:1px solid rgba(242,233,223,.32);border-radius:999px;background:rgba(18,8,7,.35)}
+.ss-swap .lswitch button{display:inline-flex;align-items:center;gap:.3em;min-height:40px;padding:2px 14px;border:0;border-radius:999px;background:none;color:var(--bone);font-size:.9rem;line-height:1.7;box-shadow:none;white-space:nowrap}
+.ss-swap .lswitch button [lang=en], .ss-swap .lswitch button[lang=en]{font-size:.98rem;line-height:1.5}
+.ss-swap .lswitch button:hover, .ss-swap .lswitch button:focus{background:rgba(242,233,223,.1);color:var(--bone)}
+.ss-swap .lswitch button[aria-pressed=true]{background:var(--gold);color:var(--night);font-weight:500}
+.ss-swap .lswitch button[aria-pressed=true]:hover, .ss-swap .lswitch button[aria-pressed=true]:focus{background:var(--gold);color:var(--night)}
+div.ss-swap.no-js .lswitch{display:none}
+.ss-swap .hero-fig{grid-area:fig;margin:0 calc(-1 * var(--gut))}
+.ss-swap .hero-fig img{width:100%;height:auto;aspect-ratio:1/1;background:var(--ox);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+@media (max-width:599.98px){.ss-swap .hero-fig img{width:min(100vw,52vh);width:min(100vw,52svh);margin:0 auto}}
+.ss-swap .hero-fig .cap{padding:12px var(--gut) 0}
+.ss-swap .cap{font-size:1.04rem;line-height:1.65;color:var(--bone)}
+.ss-swap .cap .en{font-style:italic;font-size:1.12rem;line-height:1.4;color:var(--rose);margin-top:1px}
+.ss-swap .cap::before{content:"";display:block;width:28px;height:1px;margin-bottom:10px;background:var(--gold)}
+.ss-swap .hero-txt{grid-area:txt;padding-top:8px}
+.ss-swap .kicker{font-size:.95rem;line-height:1.7;font-weight:500;color:var(--gold)}
+.ss-swap .kicker .en{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.ss-swap .h1{margin-top:12px;color:var(--bone);font-family:var(--hi-display)}
+.ss-swap .h1-hi{display:block;font-size:clamp(2.5rem,10.4vw,4.4rem);line-height:1.5;text-wrap:balance}
+.ss-swap .h1-en{display:block;margin-top:4px;font-family:var(--en-display);font-style:italic;font-weight:500;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.2;color:var(--rose)}
+.ss-swap .hero .lead{margin-top:26px;max-width:34rem}
+.ss-swap .hero .lead .hi{font-size:1.1rem;line-height:1.85;color:var(--bone)}
+.ss-swap .hero .lead .en{font-size:1.22rem;line-height:1.5;font-style:italic;color:var(--bone-2)}
+.ss-swap .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:32px}
+
+/* buttons */
+.ss-swap a.btn, .ss-swap button.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 24px;border-radius:999px;text-decoration:none;
+  font-family:var(--hi-body);font-weight:500;font-size:1rem;line-height:1.6;border:1.5px solid transparent;text-align:left;box-shadow:none;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.ss-swap .btn [lang=en], .ss-swap .tlink [lang=en]{font-size:1.06rem}
+.ss-swap a.btn-gold{background:var(--gold);color:var(--night)}
+.ss-swap a.btn-gold:hover, .ss-swap a.btn-gold:focus{background:#e2bd6a;color:var(--night)}
+.ss-swap a.btn-ghost, .ss-swap button.btn-ghost{background:none;border-color:rgba(242,233,223,.62);color:var(--bone);padding:8px 20px 8px 24px}
+.ss-swap a.btn-ghost:hover, .ss-swap a.btn-ghost:focus, .ss-swap button.btn-ghost:hover, .ss-swap button.btn-ghost:focus{background:rgba(242,233,223,.1);color:var(--bone);border-color:var(--bone)}
+.ss-swap .btn svg{width:17px;height:17px;flex:none;color:var(--gold)}
+.ss-swap .btn .i-pause{display:none}
+.ss-swap .btn.on .i-play{display:none}
+.ss-swap .btn.on .i-pause{display:inline-block}
+.ss-swap a.tlink{display:inline-flex;align-items:center;gap:.3em;min-height:50px;padding:0 4px;color:var(--bone);text-decoration-color:rgba(242,233,223,.5);font-size:1rem;line-height:1.6}
+.ss-swap a.tlink:hover, .ss-swap a.tlink:focus{color:var(--bone);text-decoration-color:var(--gold)}
+@media (min-width:600px){
+  .ss-swap .hero-in{grid-template-areas:"sw" "fig" "ttl" "txt"}
+  .ss-swap .hero-fig{margin:0;max-width:560px} .ss-swap .hero-fig .cap{padding:14px 0 0}
+  .ss-swap .hero-ttl{padding:34px 0 0}
+  .ss-swap .hero-txt{padding-top:0}
+}
+@media (min-width:900px){
+  /* the words (title + lead + buttons) stay centred against the painting: two flexible empty rows around them */
+  .ss-swap .hero-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr);
+    grid-template-areas:"sw fig" ". fig" "ttl fig" "txt fig" ". fig";column-gap:clamp(40px,5.5vw,96px);padding:176px var(--gut) 60px}
+  .ss-swap .lswitch{align-self:start;margin-bottom:0}
+  .ss-swap .hero-ttl{padding:28px 0 0}
+  .ss-swap .hero-txt{padding:0 0 12px}
+  .ss-swap .hero-fig{align-self:center;max-width:none;width:min(46vw,calc(100vh - 190px),820px);min-width:380px}
+  .ss-swap .h1-hi{font-size:clamp(3rem,4.9vw,4.9rem)}
+  .ss-swap .h1-en{font-size:clamp(1.8rem,2.5vw,2.6rem)}
+}
+/* the only motion: a slow fade-in of the hero words (swap.js adds .fx when it runs early; none under reduced motion) */
+div.ss-swap.fx .hero-ttl, div.ss-swap.fx .hero-txt{animation:ss-swap-fade 1.6s ease .15s both}
+@keyframes ss-swap-fade{from{opacity:0}to{opacity:1}}
+
+/* ── poem excerpts: .parallel (always both languages) ──────── */
+.ss-swap .parallel{display:grid;grid-template-columns:minmax(0,1fr);max-width:1040px;margin:0 auto}
+.ss-swap .ptag{display:none}
+.ss-swap .pv{padding-bottom:30px}
+.ss-swap .st .ln, .ss-swap .mv-l .ln, .ss-swap .ded-st .ln{display:block;padding-left:1.3em;text-indent:-1.3em}
+.ss-swap .pv.hi .st{font-family:var(--hi-body);font-size:1.15rem;line-height:1.9;color:var(--fg)}
+.ss-swap .pv.en .st{font-family:var(--en-body);font-style:italic;font-size:1.22rem;line-height:1.7;color:var(--fg2)}
+/* phones: each English stanza follows its Hindi stanza, set off by a thin rule in the accent colour */
+.ss-swap .pv.en{margin:-8px 0 0;padding:0 0 34px 18px;border-left:2px solid var(--acc)}
+/* source lines under an excerpt: prose (they follow the language switch), outside the .parallel; desktop: the Hindi-text
+   source under the Hindi column, the translator credit under the English column */
+.ss-swap .psrcs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:1040px;margin:0 auto}
+.ss-swap .psrc{font-size:.86rem;line-height:1.7;color:var(--mut)}
+.ss-swap .psrc .en{font-size:.98rem;line-height:1.45}
+@media (min-width:900px){
+  .ss-swap .parallel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ss-swap .ptag{display:block;padding-bottom:18px;color:var(--mut);font-size:.82rem;line-height:1.7}
+  .ss-swap .ptag.en{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;line-height:2}
+  .ss-swap .pv{padding-bottom:40px}
+  .ss-swap .pv.hi, .ss-swap .ptag.hi, .ss-swap .ps-hi{padding-right:clamp(32px,4.4vw,64px)}
+  .ss-swap .pv.en, .ss-swap .ptag.en, .ss-swap .ps-en{margin:0;padding-left:clamp(32px,4.4vw,64px);border-left:1px solid var(--hair)}
+  .ss-swap .psrcs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+  .ss-swap .ps-en{grid-column:2;padding-top:2px}
+}
+.ss-swap .parallel-lg .pv.hi .st{font-size:1.2rem}
+.ss-swap .parallel-lg .pv.en .st{font-size:1.28rem}
+.ss-swap .opening .parallel{margin-top:-8px}
+.ss-swap .opening .sec-head, .ss-swap .voices .sec-head, .ss-swap .dedication .sec-head{text-align:center}
+.ss-swap .opening .sec-head .h2 .en, .ss-swap .voices .sec-head .h2 .en{margin-top:4px}
+
+/* ── 4.3 THREE MOVEMENTS ───────────────────────────────────── */
+.ss-swap .mvts{display:grid;gap:16px}
+.ss-swap .mv{position:relative;display:flex;flex-direction:column;padding:26px 24px 22px;border:1px solid var(--hair);border-radius:3px;background:rgba(18,8,7,.3)}
+.ss-swap .mv-n{display:block;font-family:var(--en-display);font-weight:600;font-size:3.6rem;line-height:1;color:var(--gold);font-variant-numeric:lining-nums}
+.ss-swap .mv-hi{margin-top:16px}
+.ss-swap .mv-hi .mv-l{font-size:1.15rem;line-height:1.85;color:var(--bone)}
+.ss-swap .mv-en{margin-top:8px}
+.ss-swap .mv-en .mv-l{font-style:italic;font-size:1.2rem;line-height:1.5;color:var(--rose)}
+.ss-swap .mv-en{margin-bottom:20px}
+.ss-swap .mv-len{margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:.86rem;line-height:1.7;color:var(--rose)}
+.ss-swap .mv-len .en{font-size:.92rem;font-style:italic}
+.ss-swap .mv-t{font-family:var(--en-body);font-size:1.12rem;line-height:1.4;color:var(--bone);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em}
+@media (min-width:900px){.ss-swap .mvts{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px} .ss-swap .mv{padding:30px 28px 24px}}
+/* the excerpt from the second part, folded */
+.ss-swap .xd{margin-top:40px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.ss-swap .xd summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 2px;font-size:1.06rem;line-height:1.7;color:var(--bone)}
+.ss-swap .xd summary [lang=en]{font-style:italic;font-size:1.12rem}
+.ss-swap .xd summary:hover .xd-t{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em}
+.ss-swap .xd-i{position:relative;flex:none;width:30px;height:30px;border:1px solid rgba(242,233,223,.4);border-radius:50%}
+.ss-swap .xd-i::before, .ss-swap .xd-i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--gold);transition:transform .25s ease}
+.ss-swap .xd-i::after{transform:rotate(90deg)}
+.ss-swap .xd[open] .xd-i::after{transform:rotate(0deg)}
+.ss-swap .xd .parallel{padding:24px 0 8px}
+.ss-swap .xd .psrcs{padding-bottom:26px}
+
+/* ── 4.4 THE PAINTING ──────────────────────────────────────── */
+/* the main figure is a large 4:5 detail of the painting (the eye and the bindi); the 2011 magazine cover is a small
+   second figure under the prose. Phones: the h2, the detail, the prose, the cover. Desktop: the detail left; the h2,
+   the prose and the cover right. */
+.ss-swap .pt-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "fig" "txt"}
+.ss-swap .pt-head{grid-area:head;margin-bottom:30px}
+.ss-swap .pt-fig{grid-area:fig;max-width:500px}
+.ss-swap .pt-fig img{width:100%;height:auto;aspect-ratio:4/5;background:var(--ox);box-shadow:0 34px 70px -24px rgba(0,0,0,.75),0 0 0 1px rgba(242,233,223,.06)}
+.ss-swap .pt-fig .cap{margin-top:14px}
+.ss-swap .pt-txt{grid-area:txt;margin-top:44px}
+.ss-swap .pt-prose{font-size:1.06rem;color:var(--fg2)}
+.ss-swap .pt-prose .hi{line-height:1.95}
+.ss-swap .pt-prose .en{font-size:1.18rem;line-height:1.6}
+.ss-swap .rs-fig{display:flex;align-items:flex-end;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--hair)}
+.ss-swap .rs-fig img{flex:none;width:130px;height:auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.75),0 0 0 1px rgba(242,233,223,.06)}
+.ss-swap .rs-fig .cap{min-width:0;font-size:.98rem}
+.ss-swap .rs-fig .cap .en{font-size:1.04rem}
+@media (min-width:900px){
+  .ss-swap .pt-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto 1fr;grid-template-areas:"fig head" "fig txt";column-gap:clamp(48px,6vw,88px)}
+  .ss-swap .pt-fig{max-width:none;align-self:start}
+  .ss-swap .pt-head{align-self:end;margin-bottom:28px}
+  .ss-swap .pt-txt{margin-top:0}
+  .ss-swap .rs-fig img{width:170px}
+}
+
+/* ── 4.5 THE JOURNEY ───────────────────────────────────────── */
+.ss-swap .tl{position:relative;max-width:1040px}
+.ss-swap .tl::before{content:"";position:absolute;left:5px;top:14px;bottom:30px;width:1px;background:var(--hair)}
+.ss-swap .tl-i{position:relative;padding:0 0 40px 38px}
+.ss-swap .tl-i::before{content:"";position:absolute;left:0;top:11px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--crimson)}
+.ss-swap .tl-i:first-child::before{background:var(--crimson)}
+.ss-swap .tl-y{font-family:var(--en-display);font-weight:600;font-size:2.1rem;line-height:1.1;color:var(--crimson);font-variant-numeric:lining-nums;letter-spacing:.01em}
+.ss-swap .tl-t{margin-top:8px;color:var(--fg2)}
+.ss-swap .tl-t .en{font-size:1.14rem;line-height:1.55}
+.ss-swap .tl-note{margin-top:20px;max-width:1040px;padding:28px 0 0;border-top:1px solid var(--hair);color:var(--fg2);font-size:1.02rem}
+.ss-swap .tl-note .en{font-size:1.12rem;line-height:1.55;font-style:italic}
+.ss-swap .tl-note .hi{font-style:normal}
+@media (min-width:900px){
+  .ss-swap .tl::before{left:155px}
+  .ss-swap .tl-i{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:80px;padding:0 0 48px}
+  .ss-swap .tl-i::before{left:150px;top:14px}
+  .ss-swap .tl-y{text-align:right;font-size:2.4rem}
+  .ss-swap .tl-t{margin-top:6px}
+  .ss-swap .tl-note{margin-left:190px;max-width:850px}
+}
+
+/* ── 4.6 WHAT THEY SAID ────────────────────────────────────── */
+.ss-swap .q{max-width:1040px;margin:0 auto;position:relative}
+.ss-swap .q blockquote p{color:var(--bone)}
+.ss-swap .q .hi blockquote p{font-size:1.14rem;line-height:1.95}
+.ss-swap .q .en blockquote p{font-size:1.24rem;line-height:1.55;font-style:italic}
+.ss-swap .q .cite{margin-top:14px;font-size:.9rem;line-height:1.7;color:var(--rose)}
+.ss-swap .q .en .cite{font-size:.98rem;line-height:1.45}
+.ss-swap .q::before{content:"\201C";display:block;grid-column:1 / -1;height:.5em;margin-bottom:12px;font-family:var(--en-display);font-size:4.6rem;line-height:1;color:var(--gold);opacity:.9}
+.ss-swap .q3{margin-top:64px}
+/* the pull quote: Hari Bhatnagar's Hindi blurb line paired with his English one (a prose pair: it follows the switch) */
+.ss-swap .pull{max-width:900px;margin:72px auto;padding:44px 0;text-align:center;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.ss-swap .pull blockquote p{font-family:var(--en-display);font-style:italic;font-weight:500;font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.28;color:var(--bone)}
+.ss-swap .pull .hi blockquote p{font-family:var(--hi-display);font-style:normal;font-weight:400;font-size:clamp(1.55rem,4.2vw,2.3rem);line-height:1.6}
+.ss-swap .pull .cite{display:block;margin-top:18px;font-family:var(--en-body);font-size:.84rem;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ss-swap .pull .hi .cite{font-family:var(--hi-body);font-size:.95rem;line-height:1.7;letter-spacing:.04em;text-transform:none}
+div.ss-swap[data-lang=both] .pull.pr-b > .en{margin-top:30px}
+.ss-swap .exc-c{margin-top:76px;padding-top:40px;border-top:1px solid var(--hair)}
+.ss-swap .exc-c .h3{max-width:1040px;margin:0 auto 24px;text-align:center}
+.ss-swap .exc-c .h3 .hi, .ss-swap .exc-c .h3 .en{display:block}
+.ss-swap .th-ox .pv.hi .st, .ss-swap .th-night .pv.hi .st{color:var(--bone)}
+.ss-swap .th-ox .pv.en .st, .ss-swap .th-night .pv.en .st{color:var(--bone-2)}
+
+/* ── 4.7 LISTEN ────────────────────────────────────────────── */
+.ss-swap .ls-row{display:grid;gap:36px}
+.ss-swap .player{border-radius:16px;padding:20px 18px 18px;background:linear-gradient(180deg,rgba(58,13,10,.75),rgba(58,13,10,.45));border:1px solid rgba(212,169,78,.22);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.ss-swap .pl-console{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pp now" "wave wave" "err err";align-items:center;column-gap:16px}
+.ss-swap button.pl-play{grid-area:pp;flex:none;width:64px;height:64px;border-radius:50%;border:0;padding:0;background:var(--gold);color:var(--night);display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(212,169,78,.25),inset 0 -3px 0 rgba(0,0,0,.14);transition:background-color .2s}
+.ss-swap button.pl-play:hover, .ss-swap button.pl-play:focus{background:#e2bd6a;color:var(--night)}
+.ss-swap button.pl-play svg{width:28px;height:28px}
+.ss-swap button.pl-play .i-play, .ss-swap button.m-pp .i-play{margin-left:3px}
+.ss-swap .pl-play .i-pause, .ss-swap .m-pp .i-pause, .ss-swap .pl-play.on .i-play, .ss-swap .m-pp.on .i-play{display:none}
+.ss-swap .pl-play.on .i-pause, .ss-swap .m-pp.on .i-pause{display:inline-block}
+.ss-swap .pl-play.loading, .ss-swap .m-pp.loading{animation:ss-swap-pulse 1.1s ease-in-out infinite}
+@keyframes ss-swap-pulse{50%{box-shadow:0 0 0 8px rgba(212,169,78,.22)}}
+.ss-swap .pl-now{grid-area:now;min-width:0}
+.ss-swap .pl-title{font-size:1.08rem;line-height:1.6;color:var(--bone)}
+.ss-swap .pl-title .en{font-family:var(--en-display);font-style:italic;font-weight:500;font-size:1.22rem;line-height:1.3}
+.ss-swap .pl-time{margin-top:2px;font-family:var(--en-body);font-size:.95rem;line-height:1.4;color:var(--bone-2);font-variant-numeric:tabular-nums lining-nums}
+/* the waveform: 72 bars from the audio's peaks; the played part fills in gold. touch-action:pan-y leaves vertical swipes to
+   the page: seeking starts only on a tap or a mostly-horizontal drag (swap.js) */
+.ss-swap .wave{grid-area:wave;position:relative;margin-top:18px;height:72px;cursor:pointer;touch-action:pan-y;border-radius:6px;color:var(--bone);-webkit-user-select:none;user-select:none}
+.ss-swap .wave svg{display:block;width:100%;height:100%}
+.ss-swap .wave .w-base{fill:currentColor;opacity:.42}
+.ss-swap .wave .w-played{fill:var(--gold)}
+.ss-swap .wave:hover .w-base{opacity:.55}
+.ss-swap .pl-err{grid-area:err;font-size:.92rem;line-height:1.6;color:#f0b8a8}
+.ss-swap .pl-err:not(:empty){margin-top:10px}
+.ss-swap audio.native{display:block;width:100%;max-width:100%}
+.ss-swap .stores{display:flex;flex-wrap:wrap;gap:10px}
+.ss-swap .ls-more .stores{margin-top:0}
+.ss-swap a.store{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 18px;border-radius:999px;text-decoration:none;font-family:var(--en-body);font-weight:500;font-size:1rem;line-height:1.3;
+  border:1px solid currentColor;color:var(--fg);transition:background-color .2s,color .2s,border-color .2s}
+.ss-swap a.store .i-ext{width:15px;height:15px;flex:none;opacity:.75}
+.ss-swap .th-night a.store, .ss-swap .th-ox a.store{border-color:rgba(242,233,223,.45);color:var(--bone)}
+.ss-swap .th-night a.store:hover, .ss-swap .th-night a.store:focus{border-color:var(--gold);background:rgba(212,169,78,.12);color:var(--bone)}
+.ss-swap .th-paper a.store{border-color:rgba(29,21,18,.4);color:var(--ink)}
+.ss-swap .th-paper a.store:hover, .ss-swap .th-paper a.store:focus{border-color:var(--crimson);background:var(--crimson);color:var(--bone)}
+.ss-swap .ls-more p.more{margin-top:18px}
+@media (min-width:700px){.ss-swap .player{padding:26px 26px 22px} .ss-swap .wave{height:84px}}
+@media (min-width:900px){
+  .ss-swap .ls-row{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(40px,5vw,72px);align-items:center}
+}
+/* JavaScript on / off: native audio without JS, the custom console with it */
+div.ss-swap.js .pl-nojs{display:none}
+div.ss-swap.no-js .pl-console, div.ss-swap.no-js .mini{display:none}
+
+/* ── 4.8 THE BOOKS ─────────────────────────────────────────── */
+.ss-swap .bk-grid{display:grid;gap:28px}
+.ss-swap .book{display:flex;flex-direction:column;background:var(--light);border:1px solid var(--line);border-radius:3px}
+.ss-swap .bk-cv{display:flex;align-items:flex-end;justify-content:center;padding:34px 24px 30px;background:linear-gradient(180deg,var(--wall) 0%,#e7dccd 100%)}
+/* the SAME height for both covers, width auto: never stretched */
+.ss-swap .bk-cv img{height:230px;width:auto;max-width:none;box-shadow:0 22px 40px -14px rgba(29,21,18,.5),0 3px 8px rgba(29,21,18,.16)}
+.ss-swap .bk-b{padding:24px 22px 26px;display:flex;flex-direction:column;flex:1}
+.ss-swap .bk-t{font-size:1.6rem;line-height:1.55;color:var(--ink)}
+.ss-swap .bk-t[lang=hi]{font-family:var(--hi-display)}
+.ss-swap .bk-t[lang=en]{font-family:var(--en-display);font-weight:600;font-size:1.85rem;line-height:1.2;padding:4px 0 6px}
+.ss-swap .bk-l{margin-top:10px;font-size:.92rem;line-height:1.75;color:var(--ink-2)}
+.ss-swap .bk-l .en, .ss-swap .bk-s .en{font-size:1.02rem;line-height:1.45}
+.ss-swap .bk-s{margin-top:6px;font-size:.86rem;line-height:1.7;color:var(--muted)}
+.ss-swap .bk-s .en{font-size:.96rem}
+.ss-swap .book .stores{margin-top:22px}
+.ss-swap .blurb{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-style:italic;font-size:1.1rem;line-height:1.55;color:var(--ink-2)}
+.ss-swap .blurb-l{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.ss-swap .blurb-l + .blurb{margin-top:6px;padding-top:0;border-top:0}
+/* the ISBN: mode-independent, the card's footer line (non-breaking hyphens) */
+.ss-swap .bk-isbn{padding:12px 22px 14px;border-top:1px solid var(--line);font-size:.95rem;line-height:1.5;color:var(--muted);letter-spacing:.02em;font-variant-numeric:lining-nums}
+@media (min-width:900px){.ss-swap .bk-isbn{padding:14px 32px 16px}}
+@media (min-width:900px){
+  .ss-swap .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:stretch}
+  .ss-swap .bk-cv{padding:48px 28px 40px}
+  .ss-swap .bk-cv img{height:280px}
+  .ss-swap .bk-b{padding:30px 32px 32px}
+}
+
+/* ── 4.9 DEDICATION ────────────────────────────────────────── */
+.ss-swap .dedication{text-align:center;background:var(--night);background:radial-gradient(80% 120% at 50% 0%,#2a0b09 0%,#120807 70%)}
+.ss-swap .ded{max-width:1080px;margin:0 auto}
+.ss-swap .ded-st{color:var(--bone)}
+.ss-swap .ded .hi .ded-st{font-size:1.16rem;line-height:1.95}
+.ss-swap .ded .en .ded-st{font-family:var(--en-display);font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.55}
+.ss-swap .ded-st + .ded-st{margin-top:1.1em}
+.ss-swap .ded .ln{padding-left:0;text-indent:0;text-wrap:balance}
+.ss-swap .ded-src{margin-top:18px;font-size:.84rem;line-height:1.7;color:var(--rose)}
+.ss-swap .ded .en .ded-src{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+div.ss-swap[data-lang=both] .ded.pr-b:not(.notag) > .hi::before, div.ss-swap[data-lang=both] .ded.pr-b:not(.notag) > .en::before{content:none}
+.ss-swap .ded::before{content:"";display:block;grid-column:1 / -1;width:9px;height:9px;margin:0 auto 34px;border-radius:50%;background:var(--gold)}
+
+/* ── 4.10 POET AND TRANSLATOR ──────────────────────────────── */
+.ss-swap .pp-grid{display:grid;gap:56px}
+.ss-swap .person{display:grid;gap:22px;align-content:start}
+.ss-swap .pp-ph img{width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92)}
+.ss-swap .pp-role{font-size:.9rem;line-height:1.7;color:var(--crimson);font-weight:500}
+.ss-swap .pp-role .en{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
+.ss-swap .pp-n{margin:4px 0 16px}
+.ss-swap .pp-n .hi{font-size:1.9rem;line-height:1.5}
+.ss-swap .pp-n .en{margin-left:.4em;font-size:1.5rem}
+.ss-swap .person .pr-b{color:var(--ink-2)}
+.ss-swap .person .pr-b .en{font-size:1.12rem;line-height:1.55}
+.ss-swap .person p.more{margin-top:18px}
+@media (min-width:600px){.ss-swap .person.poet{grid-template-columns:150px minmax(0,1fr);gap:30px}}
+@media (min-width:900px){
+  .ss-swap .pp-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px}
+  .ss-swap .person.poet{grid-template-columns:170px minmax(0,1fr)}
+  .ss-swap .pp-ph img{width:170px}
+  .ss-swap .person.translator{padding-left:56px;border-left:1px solid var(--line)}
+}
+
+/* ── 4.11 SHARE ────────────────────────────────────────────── */
+.ss-swap .share{padding:56px 0 64px;border-top:1px solid var(--line);text-align:center}
+.ss-swap .share-h{font-size:1.02rem;line-height:1.7;font-family:var(--hi-body);font-weight:500;color:var(--ink-2)}
+.ss-swap .share-h .en{font-size:1.1rem;font-style:italic}
+.ss-swap .sh{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.ss-swap .sh a, .ss-swap button.copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px 6px 14px;border-radius:999px;border:1px solid rgba(29,21,18,.32);background:none;
+  color:var(--ink);text-decoration:none;font-family:var(--en-body);font-size:1rem;line-height:1.5;box-shadow:none;transition:border-color .2s,background-color .2s}
+.ss-swap button.copy .hi{font-family:var(--hi-body);font-size:.94rem}
+.ss-swap .sh a:hover, .ss-swap .sh a:focus, .ss-swap button.copy:hover, .ss-swap button.copy:focus{border-color:var(--crimson);background:rgba(122,23,18,.06);color:var(--ink)}
+.ss-swap .sh svg{width:18px;height:18px;flex:none;color:var(--crimson)}
+.ss-swap .copy-st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ── footer (preview only; data-optional) ──────────────────── */
+.ss-swap .foot{background:var(--night);color:var(--bone-2);padding:22px 0 28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:.95rem;line-height:1.6;border-top:1px solid rgba(242,233,223,.1)}
+.ss-swap .foot .fi{white-space:nowrap}
+.ss-swap .foot p a{display:inline-flex;align-items:center;min-height:40px;padding:0 2px;color:var(--gold);text-decoration:none}
+.ss-swap .foot p a:hover{color:var(--bone);text-decoration:underline}
+.ss-swap .sep{display:inline-block;width:1.4em;text-align:center;opacity:.6}
+
+/* ── MINI-PLAYER: appears the first time the sample plays ─── */
+div.ss-swap.mini-on{padding-bottom:118px;padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){div.ss-swap.mini-on{padding-bottom:84px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.ss-swap .mini{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(18,8,7,.97);color:var(--bone);border-top:1px solid rgba(212,169,78,.45);
+  box-shadow:0 -12px 34px rgba(0,0,0,.4);animation:ss-swap-rise .35s ease both}
+@keyframes ss-swap-rise{from{transform:translateY(100%)}to{transform:none}}
+.ss-swap .m-in{max-width:1200px;margin:0 auto;padding:10px 14px 8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;align-items:center;gap:2px 12px;
+  grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"pp meta x" "prog prog time"}
+.ss-swap button.m-pp{grid-area:pp;width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--gold);color:var(--night);display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.ss-swap button.m-pp:hover, .ss-swap button.m-pp:focus{background:#e2bd6a;color:var(--night)}
+.ss-swap button.m-pp svg{width:22px;height:22px}
+.ss-swap .m-meta{grid-area:meta;min-width:0}
+.ss-swap .m-meta b, .ss-swap .m-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6}   /* Devanagari matras need room inside overflow:hidden */
+.ss-swap .m-meta b{font-family:var(--hi-display);font-weight:400;font-size:1.02rem;color:var(--bone)}
+.ss-swap .m-meta small{font-size:.8rem;color:var(--bone-2)}
+.ss-swap .m-meta small .en{font-size:.86rem;font-style:italic}
+.ss-swap .m-prog{grid-area:prog;position:relative;height:40px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.ss-swap .m-prog::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:rgba(242,233,223,.24)}
+.ss-swap .m-prog i{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--gold);width:0;pointer-events:none}
+.ss-swap .m-time{grid-area:time;font-family:var(--en-body);font-size:.86rem;color:var(--bone-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ss-swap button.m-x{grid-area:x;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,233,223,.3);padding:0;background:none;color:var(--bone);display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.ss-swap button.m-x:hover, .ss-swap button.m-x:focus{background:rgba(242,233,223,.12);color:var(--bone)}
+.ss-swap button.m-x svg{width:18px;height:18px}
+@media (min-width:700px){
+  .ss-swap .m-in{padding:12px 24px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:0 18px;grid-template-columns:auto minmax(140px,280px) minmax(0,1fr) auto auto;grid-template-areas:"pp meta prog time x"}
+}
+
+/* ── OPTION B: the two one-language pages ([data-fixed]) ──── */
+/* The wrapper carries data-fixed and data-lang="hi" | "en" (no switch, nothing hides). Every prose block / inline pair
+   holds only the page's language, with Option A's classes, so the rules above still style it. These rules make the
+   single-language layouts deliberate: a comfortable measure for prose, one centred column for the English page's verse,
+   one-line headings in the page's own display face. None of them can match Option A (it has no data-fixed). */
+div.ss-swap[data-lang=en][data-fixed]{font-family:var(--en-body)}
+/* the language toggle: two plain links, the current page in gold (replaces the 3-way switch; works without JS) */
+.ss-swap .ltog{grid-area:sw;justify-self:start;display:inline-flex;gap:2px;padding:3px;margin-bottom:18px;border:1px solid rgba(242,233,223,.32);border-radius:999px;background:rgba(18,8,7,.35)}
+.ss-swap .ltog a{display:inline-flex;align-items:center;min-height:40px;padding:2px 16px;border-radius:999px;color:var(--bone);text-decoration:none;font-size:.92rem;line-height:1.7;white-space:nowrap;box-shadow:none}
+.ss-swap .ltog a[lang=en]{font-size:1rem;line-height:1.5}
+.ss-swap .ltog a:hover, .ss-swap .ltog a:focus{background:rgba(242,233,223,.1);color:var(--bone)}
+.ss-swap .ltog a[aria-current=page], .ss-swap .ltog a[aria-current=page]:hover, .ss-swap .ltog a[aria-current=page]:focus{background:var(--gold);color:var(--night);font-weight:500}
+@media (min-width:900px){.ss-swap .ltog{align-self:start;margin-bottom:0}}
+/* hero: the English page's h1 in Cormorant; the Latin second line (both pages) quiet, italic, under the h1 */
+.ss-swap .h1-main{display:block;font-family:var(--en-display);font-weight:600;font-size:clamp(2.5rem,10vw,4.2rem);line-height:1.08;letter-spacing:.003em;color:var(--bone);text-wrap:balance}
+.ss-swap .h1-sub{margin-top:10px;font-family:var(--en-display);font-style:italic;font-weight:500;font-size:clamp(1.3rem,5vw,1.75rem);line-height:1.3;color:var(--rose)}
+@media (min-width:900px){.ss-swap .h1-main{font-size:clamp(3.2rem,4.8vw,4.8rem)} .ss-swap .h1-sub{font-size:clamp(1.45rem,2vw,1.95rem)}}
+/* the English page's lead, painting credits and captions: as prominent as Option A's Hindi lines (roman, bone) */
+div.ss-swap[data-lang=en][data-fixed] .hero .lead .en{font-style:normal;color:var(--bone);font-size:1.26rem;line-height:1.55}
+div.ss-swap[data-lang=en][data-fixed] .cap .en{font-style:normal;color:var(--bone);font-size:1.1rem;line-height:1.5;margin-top:0}
+div.ss-swap[data-lang=en][data-fixed] .rs-fig .cap .en{font-size:1.04rem}
+div.ss-swap[data-lang=en][data-fixed] .hero .lead .en i, div.ss-swap[data-lang=en][data-fixed] .cap .en i{font-style:italic}
+/* one-line headings on the English page: the English line becomes the heading itself */
+div.ss-swap[data-lang=en][data-fixed] .h2 .en{margin-top:0;font-style:normal;font-weight:600;font-size:clamp(2.1rem,6.2vw,3.1rem);line-height:1.15;color:var(--fg);letter-spacing:.003em}
+div.ss-swap[data-lang=en][data-fixed] .h3 .en{font-style:normal;font-weight:600;font-size:1.45rem;line-height:1.3;color:var(--fg)}
+div.ss-swap[data-lang=en][data-fixed] .pp-n .en{margin-left:0;font-size:2rem;line-height:1.2}
+/* prose in one language: a single column of comfortable measure (≈ 65–75 characters), never a half-empty grid */
+div.ss-swap[data-fixed] .sec-head .pr, div.ss-swap[data-fixed] .tl-t, div.ss-swap[data-fixed] .tl-note, div.ss-swap[data-fixed] .ded{max-width:40rem}
+div.ss-swap[data-fixed] .q{max-width:44rem}
+div.ss-swap[data-fixed] .pull{max-width:46rem}
+div.ss-swap[data-lang=en][data-fixed] .sec-head .pr, div.ss-swap[data-lang=en][data-fixed] .tl-t, div.ss-swap[data-lang=en][data-fixed] .tl-note{max-width:37rem}
+div.ss-swap[data-lang=en][data-fixed] .q{max-width:40rem}
+/* the Hindi page keeps the parallel; its English column is headed "अंग्रेज़ी अनुवाद: धीरज सिंह" (Devanagari: no caps/tracking) */
+div.ss-swap[data-fixed] .ptag.en[lang=hi]{font-size:.82rem;line-height:1.7;letter-spacing:normal;text-transform:none;font-weight:400}
+/* the English page's verse: the translation alone, one centred column of comfortable measure */
+.ss-swap .verse{max-width:27rem;margin:0 auto}
+.ss-swap .verse .pv.en{margin:0;padding:0;border:0}
+.ss-swap .verse .pv + .pv{margin-top:30px}
+.ss-swap .verse .pv.en .st{font-size:1.24rem;line-height:1.72;color:var(--fg)}
+.ss-swap .verse-lg .pv.en .st{font-size:1.32rem}
+.ss-swap .th-ox .verse .pv.en .st, .ss-swap .th-night .verse .pv.en .st{color:var(--bone)}
+.ss-swap .xd .verse{padding:24px 0 8px}
+@media (min-width:900px){.ss-swap .verse .pv + .pv{margin-top:38px}}
+div.ss-swap[data-lang=en][data-fixed] .psrcs{grid-template-columns:minmax(0,1fr);gap:8px;max-width:27rem;margin-top:30px}
+.ss-swap p.more.to-hi{margin-top:10px}
+.ss-swap .to-hi a{font-family:var(--en-body);font-size:1.08rem}
+.ss-swap .to-hi a .u{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+/* the English page's movement cards: the English opening lines are the card's text */
+div.ss-swap[data-lang=en][data-fixed] .mv-en{margin-top:16px}
+div.ss-swap[data-lang=en][data-fixed] .mv-en .mv-l{font-size:1.34rem;line-height:1.5;color:var(--bone)}
+.ss-swap .m-meta b[lang=en]{font-family:var(--en-display);font-weight:600;font-size:1.1rem}
+@media print{.ss-swap .ltog{display:none}}
+
+/* ── motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  div.ss-swap, .ss-swap *, .ss-swap *::before, .ss-swap *::after{animation:none!important;transition:none!important}
+  div.ss-swap.fx .hero-ttl, div.ss-swap.fx .hero-txt{animation:none!important;opacity:1}
+  .ss-swap a:hover .arr, .ss-swap p.more a:hover .arr{transform:none}
+}
+@media print{
+  .ss-swap .topbar, .ss-swap .foot, .ss-swap .mini, .ss-swap .lswitch, .ss-swap .share, .ss-swap .player{display:none}
+  .ss-swap .hero, .ss-swap .th-ox, .ss-swap .th-night, .ss-swap .dedication{background:#fff;color:#000}
+}

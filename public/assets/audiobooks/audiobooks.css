@@ -1,0 +1,541 @@
+/* scoped:.audiobooks */
+/* ═══════════════════════════════════════════════════════════════
+   AUDIOBOOKS — landing pages (Hindi + English) · "The Listening Room"
+   Night & brass for the room; each book takes its colours from its own cover:
+   rose & clay (Somewhere Far Away) · crimson & gold over Safdar Shami's painting (Ek Swapnadrashta)
+   · sea teal & jade (I Like to Wash My Face with Seawater).
+   SOURCE FILE (unscoped). Do not link this file — run
+     python3 scope_css.py audiobooks_src.css ../Website/assets/audiobooks/audiobooks.css
+   which prefixes every rule with .audiobooks (html/body/:root → the wrapper div; .js/.no-js/.playing/.mini-on
+   are classes on the wrapper itself). Mobile-first: base = phones; 700px tablet; 1000px desktop.
+   Buttons and button-like links are written as button.x / a.x so that they out-rank theme rules such as
+   ".elementor-kit-N button:hover" (0,2,1).
+   ═══════════════════════════════════════════════════════════════ */
+div.audiobooks{
+  --night:#0f1218; --night-2:#171b23; --night-3:#222837;
+  --brass:#d8a54a; --brass-soft:#ecc77a; --brass-ink:#7a5410; --brass-dark:#1b1408;
+  --paper:#f4efe6; --paper-2:#ebe3d5; --ivory:#faf7f1; --ink:#1d1b18; --ink-2:#38332b; --muted:#5d5549; --line:#ddd3c2;
+  --rose:#ead5d0; --rose-hi:#f2e3df; --clay:#9a3a2a; --rose-ink:#2a1c18; --rose-mute:#5b3f37;
+  --crimson:#5e120e; --crimson-deep:#140403; --gold:#d9b45a; --bone:#f7ecdc;
+  --teal:#123c3f; --teal-2:#1d5c5e; --teal-deep:#0a2627; --jade:#8cc7b0; --foam:#e6f3ee;
+  --hi-display:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari","Devanagari Sangam MN",serif;
+  --hi-body:"Noto Serif Devanagari","Kohinoor Devanagari","Devanagari MT",serif;
+  --en-display:"Cormorant Garamond","EB Garamond",Georgia,serif;
+  --en-body:"EB Garamond",Georgia,"Times New Roman",serif;
+}
+div.audiobooks[lang=hi]{--display:var(--hi-display);--body:var(--hi-body)}
+div.audiobooks[lang=en]{--display:var(--en-display);--body:var(--en-body)}
+div.audiobooks, .audiobooks *{box-sizing:border-box;margin:0;padding:0}
+
+/* the wrapper: its own background only ever shows under the footer (while the mini-player is open) */
+div.audiobooks{background:var(--night);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  text-align:left;position:relative;overflow-x:clip;font-weight:400;letter-spacing:normal;word-spacing:normal;text-transform:none}
+div.audiobooks[lang=en]{font-size:18px;line-height:1.6}
+@media (min-width:700px){div.audiobooks{font-size:17.5px} div.audiobooks[lang=en]{font-size:19.5px}}
+
+/* theme-proofing: element-level resets at the same weight as ".entry-content p" (the stylesheet loads later, so it wins) */
+.audiobooks p, .audiobooks h1, .audiobooks h2, .audiobooks h3, .audiobooks h4, .audiobooks ul, .audiobooks ol, .audiobooks li, .audiobooks dl, .audiobooks figure, .audiobooks figcaption, .audiobooks blockquote, .audiobooks table, .audiobooks caption, .audiobooks details, .audiobooks summary{margin:0;padding:0;border:0;background:none}
+.audiobooks h1, .audiobooks h2, .audiobooks h3, .audiobooks h4{font-weight:400;letter-spacing:normal;text-transform:none;color:inherit}
+.audiobooks ul, .audiobooks ol{list-style:none}
+.audiobooks blockquote{quotes:none;font-style:normal}
+.audiobooks blockquote::before, .audiobooks blockquote::after, .audiobooks q::before, .audiobooks q::after{content:none}
+.audiobooks cite{font-style:normal}
+.audiobooks table{border-collapse:collapse;border-spacing:0;width:auto}
+.audiobooks th, .audiobooks td{border:0;background:none;font-weight:inherit;text-align:left;vertical-align:middle}
+.audiobooks img{max-width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none}
+.audiobooks svg{display:inline-block;vertical-align:middle;overflow:visible}
+.audiobooks a{color:inherit;text-decoration:underline;text-underline-offset:.18em;box-shadow:none}
+.audiobooks a:hover, .audiobooks a:focus{color:inherit}
+.audiobooks button{font:inherit;color:inherit;cursor:pointer;text-transform:none;letter-spacing:inherit;line-height:inherit;text-shadow:none;margin:0;-webkit-appearance:none;appearance:none}
+.audiobooks [lang=en]{font-family:var(--en-body)}
+.audiobooks [lang=hi]{font-family:var(--hi-body)}
+.audiobooks [hidden]{display:none!important}
+.audiobooks :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* light sections: a dark ring; the dark decks inside them keep the brass one */
+.audiobooks .voice :focus-visible, .audiobooks .bk-a :focus-visible, .audiobooks .listen :focus-visible, .audiobooks .author :focus-visible, .audiobooks .media :focus-visible{outline-color:var(--ink)}
+.audiobooks .bk-a .deck :focus-visible, .audiobooks .card-ex :focus-visible{outline-color:var(--brass-soft)}
+.audiobooks i{font-style:italic}
+.audiobooks .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.audiobooks .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.audiobooks section{position:relative}
+.audiobooks .pad{padding:76px 0}
+@media (min-width:700px){.audiobooks .wrap{padding:0 32px} .audiobooks .pad{padding:104px 0}}
+@media (min-width:1000px){.audiobooks .pad{padding:124px 0}}
+
+/* labels & headings */
+.audiobooks .kicker{font-family:var(--en-body);text-transform:uppercase;letter-spacing:.22em;font-size:.76rem;font-weight:600;color:var(--brass-ink);line-height:1.5}
+div.audiobooks[lang=hi] .kicker{font-family:var(--hi-body);text-transform:none;letter-spacing:.03em;font-size:.95rem;font-weight:500}
+.audiobooks .h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6.4vw,3.2rem);line-height:1.25;color:var(--ink);margin-top:10px}
+div.audiobooks[lang=en] .h2{font-weight:500;line-height:1.1;letter-spacing:-.005em}
+.audiobooks .sep{display:inline-block;width:1.4em;text-align:center;opacity:.6}
+
+/* ── TOP BAR ───────────────────────────────────────────────── */
+.audiobooks .topbar{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--paper)}
+.audiobooks .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.audiobooks a.logo{display:inline-block;padding:10px 0;font-family:var(--en-body);font-style:italic;font-size:1.22rem;text-decoration:none;white-space:nowrap;color:var(--paper);line-height:1.2}
+.audiobooks .logo b{font-weight:500;color:var(--brass-soft)}
+.audiobooks .logo .ln{display:none}
+@media (min-width:400px){.audiobooks .logo .ln{display:inline}}
+.audiobooks button.menu-btn{display:inline-flex;align-items:center;margin-left:auto;background:none;border:1px solid rgba(244,239,230,.45);color:var(--paper);border-radius:30px;padding:8px 16px;min-height:42px;font-size:.92rem;box-shadow:none}
+.audiobooks button.menu-btn:hover, .audiobooks button.menu-btn:focus{background:rgba(244,239,230,.08);color:var(--paper)}
+.audiobooks .topnav{display:none;position:absolute;top:66px;left:16px;right:16px;flex-direction:column;background:rgba(15,18,24,.98);border:1px solid rgba(216,165,74,.35);border-radius:8px;padding:8px 0;z-index:30;font-family:var(--en-body);font-size:1rem;line-height:1.4}
+div.audiobooks[lang=hi] .topnav{font-family:var(--hi-body);font-size:.98rem}
+.audiobooks .topnav.open{display:flex}
+.audiobooks .topnav a{text-decoration:none;padding:12px 22px;color:var(--paper)}
+.audiobooks .topnav a:hover, .audiobooks .topnav a.on{color:var(--brass-soft)}
+.audiobooks .lang{display:inline-flex;border:1px solid rgba(244,239,230,.45);border-radius:30px;overflow:hidden;font-size:.88rem;flex:none;line-height:1.4}
+.audiobooks .lang a{padding:9px 12px;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;color:var(--paper)}
+.audiobooks .lang a.on{background:var(--brass);color:var(--brass-dark);font-weight:600}
+.audiobooks .lang a.on:hover{color:var(--brass-dark)}
+.audiobooks .lang a[lang=hi]{font-family:var(--hi-body);line-height:1.5}   /* .lang clips (overflow:hidden): room for matras */
+@media (min-width:700px){.audiobooks a.logo{font-size:1.45rem} .audiobooks .lang a{padding:5px 14px;min-height:40px}}
+@media (min-width:1080px){
+  .audiobooks button.menu-btn{display:none}
+  .audiobooks .topnav{display:flex;position:static;flex-direction:row;gap:20px;background:none;border:0;padding:0;margin-left:auto;margin-right:22px}
+  .audiobooks .topnav a{padding:9px 0;opacity:.86;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+  .audiobooks .topnav a:hover, .audiobooks .topnav a.on{opacity:1}
+}
+
+/* ── BUTTONS ───────────────────────────────────────────────── */
+.audiobooks a.btn, .audiobooks button.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:9px 26px 9px 10px;border-radius:40px;text-decoration:none;font-family:var(--body);font-weight:600;font-size:1rem;line-height:1.25;border:1.5px solid transparent;text-align:left;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.audiobooks a.btn-brass, .audiobooks button.btn-brass{background:var(--brass);color:var(--brass-dark);box-shadow:0 12px 34px rgba(216,165,74,.24)}
+.audiobooks a.btn-brass:hover, .audiobooks button.btn-brass:hover, .audiobooks a.btn-brass:focus, .audiobooks button.btn-brass:focus{background:var(--brass-soft);color:var(--brass-dark);transform:translateY(-2px)}
+.audiobooks .btn .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brass-dark);color:var(--brass-soft);display:inline-flex;align-items:center;justify-content:center}
+.audiobooks .btn .ic svg{width:20px;height:20px}
+.audiobooks .btn small{font-family:var(--en-body);font-weight:500;font-size:.88rem;opacity:.78;font-variant-numeric:tabular-nums;margin-left:2px}
+.audiobooks a.btn-ghost{border-color:rgba(244,239,230,.5);color:var(--paper);padding:9px 24px}
+.audiobooks a.btn-ghost:hover, .audiobooks a.btn-ghost:focus{background:rgba(244,239,230,.1);color:var(--paper)}
+/* play ⇄ pause icons: every play control carries both, .on shows pause */
+.audiobooks .i-pause{display:none}
+.audiobooks .on > .i-play, .audiobooks .on .ic .i-play{display:none}
+.audiobooks .on > .i-pause, .audiobooks .on .ic .i-pause{display:inline-block}
+
+/* ── 4.1 HERO: the room at night ───────────────────────────── */
+.audiobooks .hero{position:relative;color:var(--paper);overflow:hidden;isolation:isolate;
+  background:radial-gradient(52% 62% at 76% 52%,rgba(216,165,74,.17),transparent 72%),
+             radial-gradient(46% 50% at 8% 6%,rgba(92,108,150,.2),transparent 70%),
+             linear-gradient(180deg,var(--night-2) 0%,var(--night) 100%)}
+/* faint grooves around the sleeves: sound rings / record grooves */
+.audiobooks .hero::before{content:"";position:absolute;z-index:-1;width:1100px;height:1100px;right:-380px;top:50%;margin-top:-450px;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(236,199,122,.075) 0 1px,transparent 1.5px 34px);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%)}
+.audiobooks .hero .wrap{display:grid;gap:44px;padding-top:108px;padding-bottom:76px}
+.audiobooks .hero .kicker{color:var(--brass-soft)}
+.audiobooks .h1{font-family:var(--display);font-weight:400;color:var(--paper);margin-top:12px}
+.audiobooks .h1 .l1{display:block;font-size:clamp(4.4rem,22vw,10.5rem);line-height:.95;color:var(--brass-soft);letter-spacing:-.01em}
+div.audiobooks[lang=en] .h1 .l1{font-style:italic;font-weight:500;letter-spacing:-.02em;line-height:.9}
+div.audiobooks[lang=hi] .h1 .l1{font-size:clamp(4rem,19vw,8.8rem);line-height:1.3;margin-top:.08em}
+div.audiobooks[lang=hi] .eq{margin-top:10px}
+.audiobooks .h1 .l2{display:block;font-size:clamp(1.45rem,5.2vw,2.15rem);line-height:1.32;margin-top:16px;max-width:19em}
+div.audiobooks[lang=en] .h1 .l2{font-weight:500;line-height:1.18}
+/* the equaliser: 24 thin brass bars under "Listen"; they move only while something plays */
+.audiobooks .eq{display:flex;align-items:center;gap:5px;height:40px;margin-top:6px}
+.audiobooks .eq i{flex:none;width:3px;border-radius:2px;background:var(--brass);opacity:.85;transform-origin:50% 50%}
+.audiobooks .eq i:nth-child(1){height:22%}  .audiobooks .eq i:nth-child(2){height:40%}  .audiobooks .eq i:nth-child(3){height:58%}  .audiobooks .eq i:nth-child(4){height:34%}
+.audiobooks .eq i:nth-child(5){height:72%}  .audiobooks .eq i:nth-child(6){height:50%}  .audiobooks .eq i:nth-child(7){height:88%}  .audiobooks .eq i:nth-child(8){height:60%}
+.audiobooks .eq i:nth-child(9){height:100%} .audiobooks .eq i:nth-child(10){height:70%} .audiobooks .eq i:nth-child(11){height:84%} .audiobooks .eq i:nth-child(12){height:46%}
+.audiobooks .eq i:nth-child(13){height:94%} .audiobooks .eq i:nth-child(14){height:64%} .audiobooks .eq i:nth-child(15){height:78%} .audiobooks .eq i:nth-child(16){height:40%}
+.audiobooks .eq i:nth-child(17){height:66%} .audiobooks .eq i:nth-child(18){height:52%} .audiobooks .eq i:nth-child(19){height:80%} .audiobooks .eq i:nth-child(20){height:42%}
+.audiobooks .eq i:nth-child(21){height:56%} .audiobooks .eq i:nth-child(22){height:30%} .audiobooks .eq i:nth-child(23){height:44%} .audiobooks .eq i:nth-child(24){height:18%}
+div.audiobooks.playing .eq i{animation:ab-eq 1.05s ease-in-out infinite alternate;opacity:1}
+div.audiobooks.playing .eq i:nth-child(3n){animation-duration:.78s;animation-delay:-.3s}
+div.audiobooks.playing .eq i:nth-child(3n+1){animation-duration:1.28s;animation-delay:-.62s}
+div.audiobooks.playing .eq i:nth-child(4n){animation-duration:.92s;animation-delay:-.15s}
+div.audiobooks.playing .eq i:nth-child(5n+2){animation-duration:1.4s;animation-delay:-.9s}
+@keyframes ab-eq{0%{transform:scaleY(1)}35%{transform:scaleY(.3)}70%{transform:scaleY(1.18)}100%{transform:scaleY(.55)}}
+.audiobooks .hero .lead{margin-top:22px;max-width:33em;font-size:1.06rem;color:rgba(244,239,230,.86)}
+div.audiobooks[lang=en] .hero .lead{font-size:1.12rem}
+.audiobooks .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.audiobooks .h-meta{margin-top:22px;font-size:.88rem;line-height:1.6;color:rgba(244,239,230,.7);letter-spacing:.02em}
+.audiobooks .h-meta > span{white-space:nowrap}
+/* the fan of record sleeves */
+.audiobooks .fan{position:relative;width:min(100%,400px);aspect-ratio:10/8.2;margin:0 auto}
+.audiobooks a.sleeve{position:absolute;top:16%;width:49%;aspect-ratio:1;display:block;border-radius:3px;text-decoration:none;
+  box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.audiobooks a.sleeve img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.audiobooks a.sleeve.s-b{left:0;z-index:1;transform:rotate(-6deg) translateY(5%)}
+.audiobooks a.sleeve.s-a{left:25.5%;z-index:3;transform:rotate(0deg)}
+.audiobooks a.sleeve.s-c{left:51%;z-index:2;transform:rotate(6deg) translateY(5%)}
+.audiobooks a.sleeve.s-b:hover, .audiobooks a.sleeve.s-b:focus-visible{transform:rotate(-6deg) translateY(-7%);z-index:5;box-shadow:0 36px 60px rgba(0,0,0,.6)}
+.audiobooks a.sleeve.s-a:hover, .audiobooks a.sleeve.s-a:focus-visible{transform:translateY(-8%);z-index:5;box-shadow:0 36px 60px rgba(0,0,0,.6)}
+.audiobooks a.sleeve.s-c:hover, .audiobooks a.sleeve.s-c:focus-visible{transform:rotate(6deg) translateY(-7%);z-index:5;box-shadow:0 36px 60px rgba(0,0,0,.6)}
+.audiobooks a.sleeve:focus-visible{outline:2px solid var(--brass-soft);outline-offset:4px}
+/* a record sliding out of the front sleeve */
+.audiobooks .disc{position:absolute;z-index:2;left:31%;top:.5%;width:38%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--night) 0 3%,var(--brass) 3.5% 15%,#0b0d11 15.6% 17%,transparent 17.4%),
+             conic-gradient(from 20deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.1) 28deg,rgba(255,255,255,0) 62deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.08) 210deg,rgba(255,255,255,0) 244deg),
+             repeating-radial-gradient(circle,#101216 0 1.6px,#1b1e25 1.6px 3.2px);
+  box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05)}
+div.audiobooks.playing .disc{animation:ab-spin 5s linear infinite}
+@keyframes ab-spin{to{transform:rotate(360deg)}}
+@media (min-width:1000px){
+  .audiobooks .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+  .audiobooks .hero .wrap{width:100%;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:center;gap:40px;padding-top:128px;padding-bottom:108px}
+  .audiobooks .fan{width:min(100%,560px)}
+  .audiobooks .eq{height:48px;gap:6px}
+}
+
+/* ── 4.2 THE VOICE ─────────────────────────────────────────── */
+.audiobooks .voice{background:var(--paper);color:var(--ink);overflow:hidden}
+.audiobooks .v-grid{display:grid;gap:30px}
+.audiobooks .v-head{position:relative}
+.audiobooks .v-head::before{content:"";position:absolute;left:-90px;top:-70px;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;
+  background:repeating-radial-gradient(circle,rgba(154,110,30,.14) 0 1px,transparent 1.5px 22px);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.audiobooks .v-head > *{position:relative;z-index:1}
+.audiobooks .h2.big{font-size:clamp(2.9rem,11vw,5.6rem);line-height:1.4;color:var(--ink);margin-top:14px}
+div.audiobooks[lang=en] .h2.big{font-size:clamp(2.5rem,8.4vw,4.6rem);line-height:1.04;font-weight:500}
+.audiobooks .v-body > p{color:var(--ink-2);margin-top:16px}
+.audiobooks .v-body > p:first-of-type{margin-top:0}
+.audiobooks blockquote.dedic{margin-top:30px;padding:26px 22px 22px;text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:2px;position:relative;box-shadow:0 18px 40px rgba(29,27,24,.08)}
+.audiobooks blockquote.dedic::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:var(--brass);transform:rotate(45deg);box-shadow:0 0 0 4px var(--paper)}
+.audiobooks .dedic p{font-family:var(--display);font-size:clamp(1.14rem,4.6vw,1.32rem);line-height:1.7;color:var(--ink)}
+div.audiobooks[lang=en] .dedic p{font-style:italic;font-weight:500;font-size:1.42rem;line-height:1.45}
+.audiobooks .dedic cite{display:block;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.audiobooks .stats{display:grid;grid-template-columns:1fr;gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.audiobooks .stats li{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.audiobooks .stats b{font-family:var(--en-display);font-weight:600;font-size:2.6rem;line-height:1;color:var(--brass-ink);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.audiobooks .stats span{font-size:1rem;color:var(--muted)}
+@media (min-width:700px){
+  .audiobooks .stats{grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .audiobooks .stats li{flex-direction:column;gap:6px;padding:24px 24px 22px;border-bottom:0;border-left:1px solid var(--line)}
+  .audiobooks .stats li:first-child{border-left:0;padding-left:0}
+  .audiobooks .stats b{font-size:3.3rem}
+}
+@media (min-width:1000px){.audiobooks .v-grid{grid-template-columns:5fr 7fr;gap:72px;align-items:start} .audiobooks .v-body{padding-top:30px}}
+
+/* ── THE BOOKS: shared layout ──────────────────────────────── */
+/* overflow:clip (not hidden) so the sticky .bk-cover keeps working; old browsers without clip fall back to overflow-x:hidden */
+.audiobooks .book{overflow:clip;isolation:isolate}
+@supports not (overflow:clip){.audiobooks .book{overflow-x:hidden}}
+.audiobooks .bk-grid{display:grid;gap:36px}
+.audiobooks .bk-cover{width:100%;max-width:420px;margin:0 auto}
+.audiobooks .bk-cover img{width:100%;border-radius:2px}
+.audiobooks .badge{display:inline-block;padding:3px 14px;border-radius:30px;font-size:.8rem;font-weight:600;line-height:1.6;letter-spacing:.06em}
+div.audiobooks[lang=en] .badge{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;padding:4px 14px}
+.audiobooks .bk-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.3rem);line-height:1.22;margin-top:16px}
+div.audiobooks[lang=en] .bk-title{font-weight:600;line-height:1.08;letter-spacing:-.005em}
+div.audiobooks[lang=hi] .bk-title:not([lang=en]){line-height:1.4}
+.audiobooks .bk-title[lang=en]{font-family:var(--en-display);font-weight:600;line-height:1.08}
+.audiobooks .bk-sub{margin-top:10px;font-size:1.02rem;font-style:italic;line-height:1.5}
+div.audiobooks[lang=hi] .bk-sub:not([lang=en]){font-style:normal}
+.audiobooks .bk-sub[lang=en]{font-family:var(--en-display);font-size:1.22rem;font-weight:500}
+.audiobooks .facts{display:flex;flex-wrap:wrap;margin-top:18px;font-size:.9rem;line-height:1.7}
+.audiobooks .facts > span:not(.sep){white-space:normal}
+.audiobooks .bk-p{margin-top:24px}
+.audiobooks blockquote.epi{margin-top:30px;padding:2px 0 2px 22px;border-left:2px solid currentColor}
+.audiobooks .epi p{font-family:var(--display);font-style:italic;font-size:1.22rem;line-height:1.75}
+div.audiobooks[lang=en] .epi p{font-weight:500;font-size:1.3rem;line-height:1.5}
+.audiobooks .epi cite, .audiobooks .pq cite, .audiobooks .ded-box cite{display:block;margin-top:10px;font-size:.86rem;line-height:1.5;font-style:normal}
+.audiobooks blockquote.pq{margin-top:32px;padding-top:24px;border-top:1px solid}
+.audiobooks .pq p{font-family:var(--display);font-size:1.32rem;line-height:1.65}
+div.audiobooks[lang=en] .pq p{font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.35}
+.audiobooks .stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.audiobooks a.store{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px 8px 20px;border-radius:30px;text-decoration:none;font-weight:600;font-size:.96rem;line-height:1.3;border:1.5px solid currentColor;transition:background-color .2s,color .2s}
+.audiobooks a.store [lang=en], .audiobooks .store span{font-family:var(--en-body)}
+div.audiobooks[lang=hi] a.store > span:not([lang]){font-family:var(--hi-body)}
+.audiobooks a.store .i-ext{width:16px;height:16px;flex:none;opacity:.8}
+.audiobooks .print{margin-top:12px;font-size:.9rem}
+@media (min-width:1000px){
+  .audiobooks .bk-grid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:76px;align-items:start}
+  .audiobooks .bk-cover{position:sticky;top:36px;margin:8px 0 0}
+  .audiobooks .bk-b .bk-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+  .audiobooks .bk-b .bk-cover{order:2}
+}
+
+/* ── THE DECK: the player at the heart of each book ────────── */
+.audiobooks .deck{margin-top:36px;border-radius:18px;padding:20px 18px 18px;background:var(--deck-bg);color:var(--deck-fg);
+  box-shadow:0 30px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+@media (min-width:700px){.audiobooks .deck{padding:26px 26px 22px}}
+.audiobooks .dk-head{display:flex;align-items:center;gap:16px}
+.audiobooks button.dk-play{flex:none;width:64px;height:64px;border-radius:50%;border:0;padding:0;background:var(--brass);color:var(--brass-dark);display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(216,165,74,.3),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .2s ease,background-color .2s}
+.audiobooks button.dk-play:hover, .audiobooks button.dk-play:focus{background:var(--brass-soft);color:var(--brass-dark);transform:scale(1.04)}
+.audiobooks button.dk-play svg{width:28px;height:28px}
+.audiobooks button.dk-play .i-play{margin-left:3px}
+.audiobooks .dk-play.loading, .audiobooks .m-pp.loading{animation:ab-pulse 1.1s ease-in-out infinite}
+@keyframes ab-pulse{50%{box-shadow:0 0 0 8px rgba(216,165,74,.22)}}
+.audiobooks .dk-now{min-width:0;flex:1}
+.audiobooks .dk-title{font-family:var(--display);font-size:1.3rem;line-height:1.3;color:var(--deck-fg)}
+div.audiobooks[lang=en] .dk-title{font-weight:600;font-size:1.42rem;line-height:1.15}
+.audiobooks .dk-time{margin-top:3px;font-family:var(--en-body);font-size:.92rem;color:var(--deck-dim);font-variant-numeric:tabular-nums}
+/* the waveform: 72 real bars; the played part fills in brass */
+.audiobooks .wave{position:relative;margin-top:18px;height:72px;cursor:pointer;touch-action:pan-y;border-radius:6px;color:var(--deck-base);-webkit-user-select:none;user-select:none}
+.audiobooks .wave svg{display:block;width:100%;height:100%}
+.audiobooks .wave .w-base{fill:currentColor;opacity:.3}
+.audiobooks .wave .w-played{fill:var(--brass)}
+.audiobooks .wave:hover .w-base{opacity:.42}
+.audiobooks .wave:focus-visible{outline:2px solid var(--brass-soft);outline-offset:5px}
+@media (min-width:700px){.audiobooks .wave{height:84px}}
+.audiobooks .dk-err{font-size:.9rem;line-height:1.5;color:var(--deck-err)}
+.audiobooks .dk-err:not(:empty){margin-top:10px}
+/* read along */
+.audiobooks .readalong{margin-top:20px;padding:16px 18px 18px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.audiobooks .ra-label{font-family:var(--en-body);font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-soft)}
+div.audiobooks[lang=hi] .ra-label{font-family:var(--hi-body);letter-spacing:.02em;text-transform:none;font-size:.9rem}
+.audiobooks .ra-live{margin-top:8px;font-family:var(--display);font-size:1.2rem;line-height:1.8;color:var(--deck-fg)}
+div.audiobooks[lang=en] .ra-live{font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.5}
+.audiobooks .ra-live.fade{animation:ab-fade .5s ease both}
+@keyframes ab-fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* track rows (deck A) */
+.audiobooks .tracks{margin-top:16px}
+.audiobooks button.trk-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 6px;margin:0;background:none;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;color:var(--deck-fg);text-align:left;box-shadow:none;transition:background-color .2s}
+.audiobooks button.trk-row:hover, .audiobooks button.trk-row:focus{background:rgba(255,255,255,.05);color:var(--deck-fg)}
+.audiobooks .tr-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.28);font-family:var(--en-body);font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--deck-dim)}
+.audiobooks .tr-t{min-width:0}
+.audiobooks .tr-h{display:block;font-family:var(--display);font-size:1.12rem;line-height:1.35}
+div.audiobooks[lang=en] .tr-h{font-weight:600;font-size:1.2rem;line-height:1.2}
+div.audiobooks[lang=hi] .tr-h{line-height:1.5}
+.audiobooks .tr-r{display:block;font-family:var(--en-body);font-style:italic;font-size:.88rem;line-height:1.35;color:var(--deck-dim)}
+.audiobooks .tr-d{font-family:var(--en-body);font-size:.9rem;color:var(--deck-dim);font-variant-numeric:tabular-nums}
+.audiobooks button.trk-row[aria-current=true] .tr-n{background:var(--brass);border-color:var(--brass);color:var(--brass-dark);font-weight:600}
+.audiobooks button.trk-row[aria-current=true] .tr-h{color:var(--brass-soft)}
+.audiobooks button.trk-row.on .tr-n{box-shadow:0 0 0 4px rgba(216,165,74,.22)}
+/* the no-JS fallback inside the deck: native players, one per track, each with its lines */
+.audiobooks .trk-nojs{padding:12px 0 14px;border-top:1px solid rgba(255,255,255,.1)}
+.audiobooks .trk-name{font-family:var(--display);font-size:1.15rem;line-height:1.4}
+div.audiobooks[lang=en] .trk-name{font-weight:600}
+.audiobooks .trk-name .tr-d{font-size:.9rem}
+.audiobooks audio.native{display:block;width:100%;margin-top:10px;max-width:100%}
+.audiobooks .lines{margin-top:10px;font-family:var(--display);font-size:1.08rem;line-height:1.7;color:var(--deck-dim)}
+div.audiobooks[lang=en] .lines{font-style:italic}
+.audiobooks .lines .cn, .audiobooks .ra-live .cn{margin-top:12px;font-family:var(--body);font-style:normal;font-weight:400;font-size:.86rem;line-height:1.55;color:var(--deck-dim);padding-left:10px;border-left:2px solid currentColor}
+.audiobooks .prov{margin-top:14px;font-size:.85rem;line-height:1.5;color:var(--deck-dim);font-style:italic}
+
+/* ── 4.3 BOOK A · rose & clay ──────────────────────────────── */
+.audiobooks .bk-a{background:radial-gradient(70% 60% at 85% 10%,var(--rose-hi),transparent 70%),linear-gradient(180deg,var(--rose) 0%,#e5cbc5 100%);color:var(--rose-ink)}
+.audiobooks .bk-a .bk-cover img{box-shadow:0 30px 60px rgba(42,28,24,.26),0 0 0 1px rgba(42,28,24,.08)}
+.audiobooks .bk-a .badge{background:var(--clay);color:#fff}
+.audiobooks .bk-a .bk-title{color:var(--clay)}
+.audiobooks .bk-a .bk-sub, .audiobooks .bk-a .facts{color:var(--rose-mute)}
+.audiobooks .bk-a .epi, .audiobooks .bk-a .epi p{color:var(--rose-ink)}
+.audiobooks .bk-a blockquote.epi{border-left-color:var(--clay)}
+.audiobooks .bk-a .epi cite, .audiobooks .bk-a .pq cite{color:var(--rose-mute)}
+.audiobooks .bk-a blockquote.pq{border-top-color:rgba(154,58,42,.35)}
+.audiobooks .bk-a .pq p{color:var(--clay)}
+.audiobooks .bk-a .deck{--deck-bg:var(--rose-ink);--deck-fg:#f8ece8;--deck-dim:rgba(248,236,232,.74);--deck-base:#ead5d0;--deck-err:#ffcbbd;
+  background:radial-gradient(80% 120% at 0% 0%,#3a2721,var(--rose-ink) 60%)}
+.audiobooks .bk-a a.store{color:var(--rose-ink);border-color:rgba(42,28,24,.55)}
+.audiobooks .bk-a a.store:hover, .audiobooks .bk-a a.store:focus{background:var(--rose-ink);color:var(--rose);border-color:var(--rose-ink)}
+.audiobooks .bk-a .print{color:var(--rose-mute)}
+/* all 61 poems */
+.audiobooks details.all61{margin-top:26px}
+.audiobooks .all61 > summary{list-style:none;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:9px 22px;border-radius:30px;border:1.5px solid var(--clay);color:var(--clay);font-weight:600;cursor:pointer;line-height:1.3}
+.audiobooks .all61 > summary::-webkit-details-marker{display:none}
+.audiobooks .all61 > summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.audiobooks .all61[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+.audiobooks .all61 > summary:hover{background:rgba(154,58,42,.08)}
+.audiobooks .list61{margin-top:18px;padding:8px 18px;background:rgba(255,255,255,.42);border-radius:12px}
+.audiobooks .list61 li{display:flex;align-items:center;gap:10px;min-height:42px;padding:3px 0;border-bottom:1px dotted rgba(42,28,24,.22);break-inside:avoid;line-height:1.35}
+.audiobooks .list61 .n{flex:none;width:1.9em;text-align:right;font-family:var(--en-body);font-size:.86rem;color:var(--clay);font-variant-numeric:tabular-nums}
+.audiobooks .list61 .t{flex:1;min-width:0;font-size:.98rem}
+.audiobooks .list61 .d{flex:none;font-family:var(--en-body);font-size:.86rem;color:var(--rose-mute);font-variant-numeric:tabular-nums}
+.audiobooks .list61 li.has-play .t{font-weight:600;color:var(--clay)}
+.audiobooks button.mini-play{flex:none;width:40px;height:40px;border-radius:50%;border:0;padding:0;background:var(--clay);color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.audiobooks button.mini-play:hover, .audiobooks button.mini-play:focus{background:var(--rose-ink);color:#fff}
+.audiobooks button.mini-play svg{width:18px;height:18px}
+.audiobooks button.mini-play .i-play{margin-left:2px}
+.audiobooks .all61 .total{margin-top:12px;font-size:.92rem;color:var(--rose-mute);font-variant-numeric:tabular-nums}
+@media (min-width:700px){.audiobooks .list61{columns:2;column-gap:40px;padding:12px 24px}}
+
+/* ── 4.4 BOOK B · crimson & gold over Safdar Shami's painting ─ */
+.audiobooks .bk-b{background:linear-gradient(165deg,var(--crimson) 0%,#300a07 48%,var(--crimson-deep) 100%);color:var(--bone)}
+.audiobooks .bk-b .backdrop{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 35%;z-index:-2}
+/* veil: light enough to let the painting show; still keeps every text ≥ 4.5:1 over its brightest pixel (check_audiobooks.py §7) */
+.audiobooks .bk-b::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(26,5,4,.5) 0%,rgba(26,5,4,.5) 40%,rgba(16,3,2,.62) 100%)}
+.audiobooks .bk-b .bk-cover img{box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 1px rgba(217,180,90,.25)}
+.audiobooks .bk-b .badge{background:var(--gold);color:var(--crimson-deep)}
+.audiobooks .bk-b .bk-title{color:var(--gold)}
+.audiobooks .bk-b .bk-sub, .audiobooks .bk-b .facts{color:rgba(247,236,220,.84)}
+.audiobooks .bk-b .bk-p{color:var(--bone)}
+.audiobooks .bk-b blockquote.pq{border-top-color:rgba(217,180,90,.4)}
+.audiobooks .bk-b .pq p{color:var(--gold)}
+.audiobooks .bk-b .pq cite{color:rgba(247,236,220,.8)}
+.audiobooks .parts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:30px}
+.audiobooks .parts li{position:relative;padding:12px 12px 16px;border:1px solid rgba(217,180,90,.38);border-radius:10px;background:rgba(10,2,1,.42);display:flex;flex-direction:column;line-height:1.2}
+.audiobooks .parts .pl{font-family:var(--body);font-size:.8rem;color:rgba(247,236,220,.8)}
+.audiobooks .parts b{font-family:var(--en-display);font-weight:600;font-size:2.3rem;line-height:1;color:var(--gold);margin-top:2px}
+.audiobooks .parts .pd{font-family:var(--en-body);font-size:.92rem;color:var(--bone);font-variant-numeric:tabular-nums;margin-top:6px}
+.audiobooks .parts .pbar{position:absolute;left:12px;bottom:8px;height:2px;border-radius:2px;background:var(--gold);opacity:.7}
+.audiobooks .parts .p1 .pbar{width:calc((100% - 24px) * .953)} .audiobooks .parts .p2 .pbar{width:calc(100% - 24px)} .audiobooks .parts .p3 .pbar{width:calc((100% - 24px) * .869)}
+.audiobooks .bk-b .deck{--deck-bg:rgba(8,2,1,.66);--deck-fg:var(--bone);--deck-dim:rgba(247,236,220,.76);--deck-base:#e9c97a;--deck-err:#ffcbbd;
+  border:1px solid rgba(217,180,90,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.audiobooks blockquote.ded-box{margin-top:26px;padding:24px 22px 20px;text-align:center;border:1px solid rgba(217,180,90,.45);border-radius:3px;background:rgba(10,2,1,.38);
+  outline:1px solid rgba(217,180,90,.18);outline-offset:-7px}
+.audiobooks .ded-box p{font-family:var(--display);font-size:1.08rem;line-height:1.7;color:var(--bone)}
+div.audiobooks[lang=en] .ded-box p{font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.45}
+.audiobooks .ded-box p + p{margin-top:8px}
+.audiobooks .ded-box cite{color:var(--gold)}
+.audiobooks .bk-b a.store{color:var(--gold);border-color:rgba(217,180,90,.7)}
+.audiobooks .bk-b a.store:hover, .audiobooks .bk-b a.store:focus{background:var(--gold);color:var(--crimson-deep);border-color:var(--gold)}
+
+/* ── 4.5 BOOK C · sea teal & jade ──────────────────────────── */
+.audiobooks .bk-c{background:linear-gradient(180deg,var(--teal) 0%,var(--teal-2) 100%);color:#fff}
+/* sea lines along the foot of the section */
+.audiobooks .bk-c::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36'%3E%3Cpath d='M0 18 Q30 6 60 18 T120 18 T180 18 T240 18' fill='none' stroke='%238cc7b0' stroke-opacity='.22' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/240px 36px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 70%);mask:linear-gradient(180deg,transparent,#000 70%)}
+.audiobooks .bk-c .bk-cover img{box-shadow:0 34px 70px rgba(0,20,20,.5),0 0 0 1px rgba(255,255,255,.12)}
+.audiobooks .bk-c .badge{background:var(--jade);color:var(--teal-deep)}
+.audiobooks .bk-c .bk-title{color:#fff}
+.audiobooks .bk-c .bk-sub{color:var(--foam)}
+.audiobooks .bk-c .facts{color:rgba(255,255,255,.86)}
+.audiobooks .bk-c .bk-p{color:#fff}
+.audiobooks .cards{display:grid;gap:16px;margin-top:30px}
+.audiobooks figure.card-ex{background:var(--paper);color:var(--ink);padding:22px 24px 20px;border-radius:4px;box-shadow:0 24px 50px rgba(0,20,20,.35);position:relative}
+.audiobooks figure.card-ex::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;background:var(--teal-2)}
+.audiobooks .card-l{font-family:var(--en-body);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-2)}
+div.audiobooks[lang=hi] .card-l{font-family:var(--hi-body);letter-spacing:.02em;text-transform:none;font-size:.88rem}
+.audiobooks .card-ex blockquote p{margin-top:10px;font-family:var(--en-display);font-style:italic;font-weight:500;font-size:1.34rem;line-height:1.45;color:var(--ink)}
+.audiobooks .card-ex figcaption{margin-top:12px;font-size:.86rem;color:var(--muted)}
+.audiobooks .card-ded{padding:22px 24px;border:1px solid rgba(140,199,176,.55);border-radius:4px;background:rgba(5,30,31,.32)}
+.audiobooks .card-ded .card-l{color:var(--jade)}
+.audiobooks .card-ded p:not(.card-l){margin-top:10px;font-family:var(--en-body);font-size:1.02rem;line-height:1.6;color:var(--foam)}
+div.audiobooks[lang=hi] .card-ded p[lang=en]{font-size:1.06rem}
+@media (min-width:700px){.audiobooks .cards{grid-template-columns:1fr 1fr;align-items:start}}
+.audiobooks .bk-c .deck{--deck-bg:var(--teal-deep);--deck-fg:#fff;--deck-dim:rgba(230,243,238,.78);--deck-base:#8cc7b0;--deck-err:#ffd2c2;
+  background:radial-gradient(90% 130% at 100% 0%,#0f3436,var(--teal-deep) 62%)}
+.audiobooks .bk-c a.store{color:var(--foam);border-color:rgba(140,199,176,.75)}
+.audiobooks .bk-c a.store:hover, .audiobooks .bk-c a.store:focus{background:var(--jade);color:var(--teal-deep);border-color:var(--jade)}
+
+/* ── 4.6 WHERE TO LISTEN ───────────────────────────────────── */
+.audiobooks .listen{background:var(--paper);color:var(--ink)}
+.audiobooks table.avail{width:100%;margin-top:34px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 22px 50px rgba(29,27,24,.07)}
+.audiobooks .avail caption{caption-side:top;text-align:left;padding:0 0 12px;font-size:.95rem;color:var(--muted)}
+.audiobooks .avail th, .audiobooks .avail td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.audiobooks .avail tbody tr:last-child th, .audiobooks .avail tbody tr:last-child td{border-bottom:0}
+.audiobooks .avail thead th{font-family:var(--en-body);font-size:.88rem;font-weight:600;color:var(--ink-2);background:var(--paper-2);line-height:1.3}
+div.audiobooks[lang=hi] .avail thead th:not([lang]){font-family:var(--hi-body)}
+.audiobooks .avail thead th:first-child, .audiobooks .avail tbody th{text-align:left;padding-left:20px}
+.audiobooks .avail tbody th{font-family:var(--display);font-size:1.12rem;line-height:1.35;color:var(--ink)}
+div.audiobooks[lang=en] .avail tbody th{font-weight:600;font-size:1.18rem}
+.audiobooks .avail tbody th[lang=en]{font-family:var(--en-display);font-weight:600}
+.audiobooks a.yes{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:40px;height:40px;padding:0 10px;border-radius:40px;background:var(--ink);color:var(--brass-soft);text-decoration:none;font-weight:700;font-size:1rem;line-height:1;transition:background-color .2s}
+.audiobooks a.yes:hover, .audiobooks a.yes:focus{background:var(--brass);color:var(--brass-dark)}
+.audiobooks a.yes small{font-family:var(--en-body);font-weight:600;font-size:.78rem}
+.audiobooks .avail td.no{color:#6b6357;font-size:1.1rem}
+.audiobooks .listen .note{margin-top:16px;font-size:.92rem;color:var(--muted)}
+.audiobooks .allin{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px}
+.audiobooks .allin a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--brass-ink);text-decoration-color:rgba(122,84,16,.35)}
+.audiobooks .allin a:hover{color:var(--ink)}
+/* phones: every row becomes a card; the table keeps its roles */
+@media (max-width:699px){
+  .audiobooks table.avail{display:block;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  .audiobooks .avail caption{display:block}
+  .audiobooks .avail thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .audiobooks .avail tbody, .audiobooks .avail tr{display:block}
+  .audiobooks .avail tr{margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .audiobooks .avail tbody th{display:block;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .audiobooks .avail td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 18px;min-height:52px;text-align:right;border-bottom:1px dashed var(--line)}
+  .audiobooks .avail tbody tr:last-child td{border-bottom:1px dashed var(--line)}
+  .audiobooks .avail tbody tr td:last-child{border-bottom:0}
+  .audiobooks .avail td::before{content:attr(data-label);font-family:var(--en-body);font-size:.95rem;color:var(--ink-2);text-align:left}
+  div.audiobooks[lang=hi] .avail td:last-child::before{font-family:var(--hi-body)}
+}
+
+/* ── 4.7 AUTHOR ────────────────────────────────────────────── */
+.audiobooks .author{background:var(--ivory);color:var(--ink)}
+.audiobooks .a-grid{display:grid;gap:40px}
+.audiobooks .author figure{max-width:400px;width:100%;margin:0 auto}
+.audiobooks .author figure img{width:100%;border:8px solid #fff;box-shadow:0 26px 60px rgba(29,27,24,.22);transform:rotate(1deg)}
+.audiobooks .author p:not(.kicker){margin-top:16px;color:var(--ink-2)}
+.audiobooks .author p.links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:22px}
+.audiobooks .links a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--brass-ink);text-decoration-color:rgba(122,84,16,.35)}
+.audiobooks .links a:hover{color:var(--ink)}
+@media (min-width:1000px){.audiobooks .a-grid{grid-template-columns:5fr 7fr;gap:76px;align-items:center}}
+
+/* ── 4.8 PHOTOS, VIDEOS, NEWS ──────────────────────────────── */
+.audiobooks .media{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+.audiobooks .media .intro{margin-top:14px;color:var(--muted);max-width:40em}
+.audiobooks .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.audiobooks .slot{border:1.5px dashed var(--brass-ink);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(216,165,74,.08) 0 12px,transparent 12px 24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--brass-ink);padding:16px}
+.audiobooks .slot svg{width:32px;height:32px;opacity:.8}
+.audiobooks .slot b{font-family:var(--display);font-weight:400;font-size:.98rem;line-height:1.3;color:var(--ink-2)}
+div.audiobooks[lang=en] .slot b{font-weight:600}
+.audiobooks .slot.v{grid-column:1 / -1;aspect-ratio:16/9;background:var(--night-2);border-color:rgba(216,165,74,.6);color:var(--brass-soft)}
+.audiobooks .slot.v b{color:var(--paper)}
+.audiobooks .slot.p{aspect-ratio:4/3;padding:8px}
+.audiobooks .slot.n{grid-column:1 / -1;min-height:130px}
+@media (min-width:700px){
+  .audiobooks .slots{gap:16px}
+  .audiobooks .slot.p{padding:16px}
+  .audiobooks .slot b{font-size:1.06rem}
+  .audiobooks .slot.v{grid-column:span 2}
+  .audiobooks .slot.n{grid-column:auto;min-height:0}
+}
+.audiobooks ul.kit{display:grid;gap:12px;margin-top:40px}
+.audiobooks .kit a{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;min-height:64px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s}
+.audiobooks .kit a:hover, .audiobooks .kit a:focus{box-shadow:0 14px 30px rgba(29,27,24,.12);transform:translateY(-2px);color:var(--ink)}
+.audiobooks .kit img{width:56px;height:56px;border-radius:3px;flex:none}
+.audiobooks .kit .kt{flex:1;min-width:0;line-height:1.35}
+.audiobooks .kit .kt b{display:block;font-size:.95rem;font-weight:600}
+.audiobooks .kit .kt span{display:block;font-size:.88rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audiobooks .kit .kt span[lang=en]{font-family:var(--en-body)}
+div.audiobooks[lang=hi] .kit .kt span{line-height:1.5}   /* Devanagari matras need room inside overflow:hidden */
+.audiobooks .kit .kt small{display:block;font-family:var(--en-body);font-size:.8rem;color:var(--muted)}
+.audiobooks .kit a > svg{width:22px;height:22px;flex:none;color:var(--brass-ink)}
+@media (min-width:700px){.audiobooks ul.kit{grid-template-columns:repeat(3,1fr);gap:16px}}
+.audiobooks .media .ask{margin-top:24px}
+.audiobooks .media .ask a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--brass-ink);text-decoration-color:rgba(122,84,16,.35)}
+
+/* ── 4.9 SHARE + FOOTER ────────────────────────────────────── */
+.audiobooks .share{background:var(--night-2);color:var(--paper);padding:56px 0;text-align:center}
+.audiobooks .share-h{font-family:var(--display);font-size:1.4rem;line-height:1.4;color:var(--paper)}
+div.audiobooks[lang=en] .share-h{font-weight:500;font-style:italic;font-size:1.6rem}
+.audiobooks .share .sh{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.audiobooks .share .sh a, .audiobooks .share .sh button{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;min-height:44px;border-radius:30px;border:1px solid rgba(244,239,230,.38);background:none;color:var(--paper);text-decoration:none;font-size:.95rem;line-height:1.3;font-family:var(--en-body);box-shadow:none}
+div.audiobooks[lang=hi] .share .sh button{font-family:var(--hi-body)}
+.audiobooks .share .sh a:hover, .audiobooks .share .sh button:hover, .audiobooks .share .sh a:focus, .audiobooks .share .sh button:focus{background:var(--brass);color:var(--brass-dark);border-color:var(--brass)}
+.audiobooks .share .sh svg{width:17px;height:17px}
+.audiobooks footer.foot{background:var(--night);color:rgba(244,239,230,.74);padding:22px 0 28px;font-family:var(--en-body);font-size:.95rem;line-height:1.5}
+.audiobooks .foot .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.audiobooks .foot p a{display:inline-flex;align-items:center;min-height:40px;padding:0 2px;color:var(--brass-soft);text-decoration:none}
+.audiobooks .foot p a:hover{color:var(--paper);text-decoration:underline}
+div.audiobooks[lang=hi] .foot p a{font-family:var(--hi-body)}
+
+/* ── MINI-PLAYER: appears the first time anything plays ───── */
+div.audiobooks.mini-on{padding-bottom:118px;padding-bottom:calc(118px + env(safe-area-inset-bottom, 0px))}
+@media (min-width:700px){div.audiobooks.mini-on{padding-bottom:84px;padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}}
+.audiobooks .mini{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(15,18,24,.97);color:var(--paper);border-top:1px solid rgba(216,165,74,.4);
+  box-shadow:0 -12px 34px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:ab-rise .35s ease both}
+@keyframes ab-rise{from{transform:translateY(100%)}to{transform:none}}
+.audiobooks .m-in{max-width:1200px;margin:0 auto;padding:10px 14px 8px;padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px));display:grid;align-items:center;gap:2px 12px;
+  grid-template-columns:48px minmax(0,1fr) auto auto;grid-template-areas:"cov meta pp x" "prog prog prog time"}
+.audiobooks img.m-cov{grid-area:cov;width:48px;height:48px;border-radius:3px;object-fit:cover}
+.audiobooks .m-meta{grid-area:meta;min-width:0;line-height:1.3}
+.audiobooks .m-meta b{display:block;font-family:var(--display);font-weight:400;font-size:1.04rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--paper)}
+div.audiobooks[lang=en] .m-meta b{font-weight:600;font-size:1.12rem}
+.audiobooks .m-meta small{display:block;font-size:.8rem;color:rgba(244,239,230,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+div.audiobooks[lang=hi] .m-meta b, div.audiobooks[lang=hi] .m-meta small{line-height:1.5}   /* Devanagari matras need room inside overflow:hidden */
+.audiobooks button.m-pp{grid-area:pp;width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--brass);color:var(--brass-dark);display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.audiobooks button.m-pp:hover, .audiobooks button.m-pp:focus{background:var(--brass-soft);color:var(--brass-dark)}
+.audiobooks button.m-pp svg{width:22px;height:22px}
+.audiobooks button.m-pp .i-play{margin-left:2px}
+.audiobooks .m-prog{grid-area:prog;position:relative;height:40px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.audiobooks .m-prog::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:rgba(244,239,230,.2)}
+.audiobooks .m-prog i{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--brass);width:0;pointer-events:none}
+.audiobooks .m-prog:focus-visible{outline:2px solid var(--brass-soft);outline-offset:2px}
+.audiobooks .m-time{grid-area:time;font-family:var(--en-body);font-size:.84rem;color:rgba(244,239,230,.76);font-variant-numeric:tabular-nums;white-space:nowrap}
+.audiobooks button.m-x{grid-area:x;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,239,230,.3);padding:0;background:none;color:var(--paper);display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+.audiobooks button.m-x:hover, .audiobooks button.m-x:focus{background:rgba(244,239,230,.12);color:var(--paper)}
+.audiobooks button.m-x svg{width:18px;height:18px}
+@media (min-width:700px){
+  .audiobooks .m-in{padding:12px 24px;padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));gap:0 16px;grid-template-columns:52px minmax(120px,240px) auto minmax(0,1fr) auto auto;grid-template-areas:"cov meta pp prog time x"}
+  .audiobooks img.m-cov{width:52px;height:52px}
+}
+
+/* ── states: JavaScript on / off ───────────────────────────── */
+div.audiobooks.js .native, div.audiobooks.js .trk-nojs{display:none}
+div.audiobooks.no-js .console, div.audiobooks.no-js .readalong, div.audiobooks.no-js button.trk-row, div.audiobooks.no-js button.mini-play, div.audiobooks.no-js .mini{display:none}
+div.audiobooks.no-js .trk-nojs:first-child{border-top:0;padding-top:0}
+div.audiobooks.no-js .deck{display:flex;flex-direction:column}
+div.audiobooks.no-js .menu-btn{display:none}
+div.audiobooks.no-js .topnav{display:flex;flex-wrap:wrap;position:static;flex-direction:row;gap:0 18px;background:none;border:0;padding:0;margin:0 12px}
+div.audiobooks.no-js .topnav a{padding:8px 0}
+div.audiobooks.no-js .topbar .wrap{height:auto;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+
+@media (prefers-reduced-motion:reduce){
+  div.audiobooks, .audiobooks *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

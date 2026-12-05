@@ -1,0 +1,647 @@
+/* scoped:.sandesh */
+/* ═══════════════════════════════════════════════════════════════
+   SABSE PAHLE SANDESH — launch landing pages (Hindi + English)
+   "Homing / घर लौटना". Palette from Preeti Bhatnagar's cover painting HOME:
+   moss green, lamplight ochre, slate blue, rose umbrella, paper cream, ink.
+   SOURCE FILE (unscoped). Do not link this file — run
+     python3 scope_css.py sandesh_src.css ../Website/assets/sandesh/sandesh.css
+   which prefixes every rule with .sandesh (html/body/:root → the wrapper div).
+   Mobile-first: base = phones; @media (min-width:700px) tablet; (min-width:1000px) desktop.
+   ═══════════════════════════════════════════════════════════════ */
+@font-face{
+  font-family:"SandeshDash";
+  src:local("Segoe UI"),local("Arial"),local("Helvetica Neue"),local("Roboto"),local("Noto Sans"),local("Liberation Sans");
+  font-weight:100 900;
+  font-style:normal;
+  unicode-range:U+002D;
+}
+@font-face{
+  font-family:"SandeshDash";
+  src:local("Segoe UI"),local("Arial"),local("Helvetica Neue"),local("Roboto"),local("Noto Sans"),local("Liberation Sans");
+  font-weight:100 900;
+  font-style:italic;
+  unicode-range:U+002D;
+}
+div.sandesh{
+  --moss-950:#0f160c; --moss-900:#162113; --moss-800:#22301c; --moss-700:#2e4126; --moss-600:#3a5230;
+  --ochre:#e2b34a; --ochre-soft:#f1d68f; --ochre-ink:#7a5810;
+  --slate:#8fb0c4; --slate-soft:#cfdfe8; --slate-950:#111b22; --slate-900:#16232c; --slate-800:#1f303b; --slate-700:#2b4250;
+  --rose:#c9888a; --rose-soft:#efd5d2; --rose-ink:#8a4a4d;
+  --paper:#f4eee0; --paper-2:#ebe2cc; --ivory:#fbf8f1; --rosepaper:#f6ebe5;
+  --ink:#1d1a14; --ink-2:#3b3428; --muted:#5b5344; --line:#dbcfb3;
+  --brass-1:#4f3a10; --brass-2:#9b7124; --brass-3:#e0bb62; --brass-4:#fff2c8;
+  --hi-display:"SandeshDash","Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari",serif;
+  --hi-body:"SandeshDash","Noto Serif Devanagari","Kohinoor Devanagari","Devanagari MT",serif;
+  --en-display:"SandeshDash","Cormorant Garamond","EB Garamond",Georgia,serif;
+  --en-body:"SandeshDash","EB Garamond",Georgia,"Times New Roman",serif;
+  --type:var(--font-special-elite),"Special Elite","Courier New",Courier,monospace;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting","Noto Naskh Arabic","Geeza Pro",serif;
+}
+div.sandesh[lang=hi]{--display:var(--hi-display);--body:var(--hi-body)}
+div.sandesh[lang=en]{--display:var(--en-display);--body:var(--en-body)}
+div.sandesh, .sandesh *{box-sizing:border-box;margin:0;padding:0}
+
+div.sandesh{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative;text-align:left}
+div.sandesh[lang=en]{font-size:18px;line-height:1.62}
+.sandesh [lang=en]{font-family:var(--en-body)}
+.sandesh img{max-width:100%;height:auto;display:block}
+.sandesh a{color:inherit}
+.sandesh button{font:inherit;cursor:pointer;color:inherit}
+.sandesh :focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.sandesh .wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+.sandesh .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.sandesh .center{text-align:center}
+.sandesh section{position:relative}
+.sandesh .pad{padding:76px 0}
+@media (min-width:700px){.sandesh .wrap{padding:0 28px} .sandesh .pad{padding:100px 0}}
+@media (min-width:1000px){.sandesh .pad{padding:116px 0}}
+@media (min-width:700px){div.sandesh{font-size:17.5px}}
+@media (min-width:700px){div.sandesh[lang=en]{font-size:19px}}
+
+/* headings & labels */
+.sandesh .kicker{font-family:var(--en-body);text-transform:uppercase;letter-spacing:.22em;font-size:.76rem;font-weight:600;color:var(--rose-ink)}
+div.sandesh[lang=hi] .kicker{letter-spacing:.04em;font-family:var(--hi-body);text-transform:none;font-size:.92rem}
+.sandesh .dark .kicker{color:var(--ochre)}
+.sandesh .h2{font-family:var(--display);font-weight:400;font-size:clamp(1.95rem,6.4vw,3.2rem);line-height:1.22;color:var(--moss-800);margin-top:8px}
+div.sandesh[lang=en] .h2{font-weight:500;letter-spacing:-.005em;line-height:1.12}
+.sandesh .dark .h2{color:var(--paper)}
+.sandesh .lede{font-size:1.1rem;color:var(--muted);margin-top:16px}
+.sandesh .dark .lede{color:rgba(244,238,224,.8)}
+.sandesh .sub-h{font-family:var(--en-body);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:600;text-align:center;margin-top:64px}
+div.sandesh[lang=hi] .sub-h{font-family:var(--hi-body);letter-spacing:.04em;text-transform:none;font-size:1rem;font-weight:500}
+.sandesh .dark .sub-h{color:var(--ochre-soft)}
+.sandesh .sub-h::before, .sandesh .sub-h::after{content:"";display:inline-block;width:26px;height:4px;vertical-align:middle;margin:0 12px;
+  background:radial-gradient(circle,currentColor 1.4px,transparent 1.9px) 0 50%/9px 4px repeat-x;opacity:.75}
+
+/* buttons */
+.sandesh .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;padding:13px 26px;border-radius:2px;font-weight:600;line-height:1.3;border:1.5px solid transparent;min-height:52px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;width:100%}
+.sandesh .btn small{font-family:var(--en-body);font-weight:500;font-size:.82rem;opacity:.85;letter-spacing:.02em}
+.sandesh .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.sandesh .btn-ochre{background:var(--ochre);color:var(--ink)}
+.sandesh .btn-ghost{border-color:rgba(244,238,224,.7);color:var(--paper)}
+.sandesh .btn-ghost:hover{background:rgba(244,238,224,.1)}
+.sandesh .btn-moss{background:var(--moss-700);color:var(--paper)}
+.sandesh .ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:520px){.sandesh .btn{width:auto;align-items:flex-start}}
+
+/* reveal on scroll */
+.sandesh .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.sandesh .rv.in{opacity:1;transform:none}
+div.sandesh.no-js .rv{opacity:1;transform:none}
+
+/* ── THE PIGEON & ITS FLIGHT PATHS ─────────────────────────── */
+.sandesh .flight{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.sandesh .flight .trail{fill:none;stroke:var(--ochre);stroke-width:2.8;stroke-linecap:round;stroke-dasharray:0 9}
+.sandesh .flight .ghost{fill:none;stroke:var(--ochre);stroke-width:2;stroke-linecap:round;stroke-dasharray:0 9;opacity:.26}
+.sandesh .flight .reveal{fill:none;stroke:#fff;stroke-width:16;stroke-linecap:round}
+.sandesh .flight .pigeon{fill:var(--paper);opacity:0;transition:opacity .4s}
+.sandesh .flight.live .pigeon{opacity:1}
+.sandesh .pigeon .w2{opacity:.55}
+.sandesh .pigeon .eye{fill:var(--moss-900)}
+.sandesh .pigeon .ring{fill:none;stroke:var(--slate);stroke-width:1.1}
+.sandesh .pigeon .w1, .sandesh .pigeon .w2{transform-box:fill-box;transform-origin:62% 100%;transition:transform .35s ease,opacity .35s ease}
+.sandesh .pigeon .w2{transform-origin:20% 100%}
+.sandesh .flying .pigeon .w1{animation:sd-flap .34s ease-in-out infinite alternate}
+.sandesh .flying .pigeon .w2{animation:sd-flap2 .34s ease-in-out infinite alternate}
+.sandesh .landed .pigeon .w1{transform:scaleY(.2)}
+.sandesh .landed .pigeon .w2{opacity:0}
+@keyframes sd-flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+@keyframes sd-flap2{from{transform:scaleY(1)}to{transform:scaleY(-.3)}}
+div.sandesh.no-js .flight{display:none}
+
+/* ── TOP BAR ───────────────────────────────────────────────── */
+.sandesh .topbar{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--paper)}
+.sandesh .topbar .wrap{display:flex;flex-direction:column;align-items:stretch;padding-top:20px;padding-bottom:12px}
+.sandesh .topbar-brand{display:flex;justify-content:center;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(244,238,224,.45)}
+.sandesh .logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
+.sandesh .logo img{height:38px;width:auto;display:block}
+.sandesh .topbar-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;position:relative}
+.sandesh .social{display:flex;align-items:center;gap:16px;flex:none}
+.sandesh .social a{display:inline-flex;align-items:center;justify-content:center;color:var(--paper);opacity:.88;transition:opacity .2s,color .2s}
+.sandesh .social a:hover{opacity:1;color:var(--ochre)}
+.sandesh .social svg{width:18px;height:18px;display:block}
+.sandesh .topnav{display:flex;align-items:center;gap:30px;font-family:var(--en-body);font-size:18px;justify-content:center}
+.sandesh .topnav a{text-decoration:none;opacity:.88;white-space:nowrap}
+.sandesh .topnav a:hover, .sandesh .topnav a.on{opacity:1;color:var(--ochre)}
+.sandesh .nav-drop{position:relative}
+.sandesh .nav-drop > button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;opacity:.88;white-space:nowrap}
+.sandesh .nav-drop > button:hover, .sandesh .nav-drop.open > button{opacity:1;color:var(--ochre)}
+.sandesh .nav-drop svg{width:11px;height:11px;transition:transform .2s}
+.sandesh .nav-drop.open svg{transform:rotate(180deg)}
+.sandesh .submenu{display:none;position:absolute;top:calc(100% + 12px);left:0;min-width:190px;background:#fff;color:#4a6b82;box-shadow:0 12px 30px rgba(0,0,0,.28);border-radius:1px;z-index:35;flex-direction:column;text-align:center}
+.sandesh .submenu::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px}
+.sandesh .nav-drop:hover .submenu, .sandesh .nav-drop:focus-within .submenu, .sandesh .nav-drop.open .submenu{display:flex}
+.sandesh .submenu a{padding:13px 20px;opacity:1;color:#4a6b82;font-family:var(--en-body);font-size:.95rem;border-bottom:1px solid #e6eaee;text-decoration:none;white-space:nowrap}
+.sandesh .submenu a:last-child{border-bottom:0}
+.sandesh .submenu a:hover{background:#f4f7f9;color:#1b384d}
+.sandesh .lang-drop{position:relative;flex:none}
+.sandesh .lang-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border:1px solid rgba(244,238,224,.4);border-radius:30px;background:transparent;color:var(--paper);font-family:var(--en-body);font-size:.9rem;line-height:1.4;cursor:pointer;transition:border-color .2s,color .2s}
+.sandesh .lang-btn [lang=hi]{font-family:var(--hi-body)}
+.sandesh .lang-btn svg{width:11px;height:11px;transition:transform .2s}
+.sandesh .lang-drop.open .lang-btn svg{transform:rotate(180deg)}
+.sandesh .lang-btn:hover, .sandesh .lang-drop.open .lang-btn{border-color:var(--ochre);color:var(--ochre)}
+.sandesh .lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:130px;background:rgba(15,22,12,.97);border:1px solid rgba(226,179,74,.35);border-radius:6px;padding:4px 0;z-index:35;flex-direction:column;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.sandesh .lang-drop.open .lang-menu{display:flex}
+.sandesh .lang-menu a{padding:9px 16px;text-decoration:none;color:var(--paper);font-size:.9rem;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.sandesh .lang-menu a[lang=hi]{font-family:var(--hi-body)}
+.sandesh .lang-menu a:hover{background:rgba(255,255,255,.08);color:var(--ochre)}
+.sandesh .lang-menu a.on{color:var(--ochre);font-weight:600}
+.sandesh .menu-btn{display:none;background:none;border:0;color:var(--paper);padding:6px;min-height:40px;line-height:0}
+.sandesh .menu-btn svg{width:26px;height:22px;display:block}
+.sandesh .mob-drawer-foot{display:none}
+@media (min-width:1001px) and (max-width:1180px){
+  .sandesh .topnav{gap:16px;font-size:16px}
+  .sandesh .social{gap:12px}
+  .sandesh .hero{min-height:0}
+  .sandesh .hero .wrap{padding-top:205px;padding-bottom:135px;column-gap:50px}
+}
+@media (max-width:1000px){
+  .sandesh .topbar .wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:14px;position:relative}
+  .sandesh .topbar-brand{padding-bottom:0;border-bottom:0;flex:0 1 auto;min-width:0}
+  .sandesh .logo img{height:28px}
+  .sandesh .topbar-bar{padding-top:0;position:static;gap:12px;flex:none}
+  .sandesh .topbar-bar > .social{display:none}
+  .sandesh .topbar-bar > .lang-drop{order:1}
+  .sandesh .menu-btn{display:inline-flex;align-items:center;justify-content:center;order:2}
+  .sandesh .topnav{display:none;position:absolute;top:100%;left:28px;right:28px;flex-direction:column;align-items:stretch;gap:0;background:rgba(15,22,12,.97);border:1px solid rgba(226,179,74,.35);border-radius:6px;padding:8px 0;z-index:30}
+  .sandesh .topnav.open{display:flex}
+  .sandesh .topnav > a{padding:12px 22px;opacity:1}
+  .sandesh .nav-drop > button{width:100%;justify-content:space-between;padding:12px 22px;opacity:1}
+  .sandesh .nav-drop:hover .submenu{display:none}
+  .sandesh .nav-drop.open .submenu{display:flex}
+  .sandesh .submenu{position:static;box-shadow:none;background:rgba(255,255,255,.06);text-align:left;min-width:0}
+  .sandesh .submenu::before{display:none}
+  .sandesh .submenu a{color:var(--paper);border-bottom:1px solid rgba(244,238,224,.12);padding:10px 32px;opacity:1}
+  .sandesh .submenu a:hover{background:rgba(255,255,255,.08);color:var(--ochre)}
+  .sandesh .mob-drawer-foot{display:flex;align-items:center;justify-content:center;padding:14px 22px 10px;margin-top:6px;border-top:1px solid rgba(244,238,224,.16)}
+  .sandesh .mob-drawer-foot .social{gap:18px}
+  .sandesh .mob-drawer-foot .social a{padding:4px;opacity:.88}
+}
+@media (max-width:640px){
+  .sandesh .lang-btn{padding:4px 11px;font-size:.82rem}
+  .sandesh .logo img{height:21px}
+  .sandesh .topbar-bar{gap:8px}
+  .sandesh .topnav{left:20px;right:20px}
+}
+
+/* ── 1 HERO: the HOME painting at dusk ─────────────────────── */
+.sandesh .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;color:var(--paper);overflow:hidden;isolation:isolate;background:var(--moss-900)}
+.sandesh .hero .bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:38% 58%;z-index:-2}
+/* veil: text contrast ≥ 4.5:1 over the brightest yellows of the painting */
+.sandesh .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(15,22,12,.86) 0%,rgba(15,22,12,.66) 26%,rgba(15,22,12,.7) 58%,rgba(15,22,12,.95) 100%)}
+.sandesh .hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-areas:"top" "cover" "bot";justify-items:center;text-align:center;row-gap:26px;padding-top:100px;padding-bottom:112px}
+.sandesh .hero .h-top{grid-area:top}
+.sandesh .hero .h-cover{grid-area:cover}
+.sandesh .hero .h-bot{grid-area:bot;width:100%}
+.sandesh .hero .over{font-size:.98rem;color:var(--ochre-soft)}
+div.sandesh[lang=en] .hero .over{font-size:.78rem;text-transform:uppercase;letter-spacing:.24em}
+.sandesh .title{font-family:var(--display);font-weight:400;font-size:clamp(2.9rem,13vw,6.3rem);line-height:1.12;margin-top:8px;color:#fbf3dc;text-shadow:0 2px 26px rgba(0,0,0,.5)}
+.sandesh .title span{display:block;color:var(--ochre)}
+div.sandesh[lang=en] .title{font-weight:500;font-size:clamp(3rem,13.5vw,6.4rem);line-height:.98;letter-spacing:-.01em}
+.sandesh .hero .sub{font-family:var(--en-display);font-style:italic;font-weight:500;font-size:clamp(1.25rem,4.6vw,1.75rem);line-height:1.3;color:var(--paper);margin-top:12px}
+.sandesh .h-cover{position:relative;margin:0;width:min(176px,46vw)}
+.sandesh .h-cover img{width:100%;border-radius:2px 4px 4px 2px;box-shadow:0 26px 50px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.07);transform:rotate(1.6deg)}
+.sandesh .hook{position:relative;max-width:560px;margin:0 auto;font-family:var(--display);font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.6;color:var(--paper);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+div.sandesh[lang=en] .hook{font-style:italic;font-weight:500}
+.sandesh .hook p::before{content:"“";color:var(--rose);margin-right:.08em}
+.sandesh .hook p::after{content:"”";color:var(--rose);margin-left:.04em}
+.sandesh .hook cite{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:.84rem;color:var(--ochre-soft);margin-top:8px;text-shadow:none}
+.sandesh .hero .ctas{margin-top:28px;justify-content:center}
+.sandesh .hero .meta{margin-top:20px;font-size:.88rem;color:rgba(244,238,224,.8);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;line-height:1.6}
+.sandesh .hero .meta span:not(:last-child)::after{content:"·";margin:0 10px;opacity:.6}
+.sandesh .hero .meta2{margin-top:6px;color:rgba(244,238,224,.7)}
+.sandesh .cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;text-align:center;color:rgba(244,238,224,.78);font-size:.86rem;text-decoration:none;white-space:nowrap}
+.sandesh .cue::after{content:"";display:block;width:6px;height:46px;margin:8px auto 0;background:radial-gradient(circle,var(--ochre) 1.6px,transparent 2.2px) 0 0/6px 9px repeat-y;animation:sd-dots 1.4s linear infinite}
+@keyframes sd-dots{to{background-position:0 9px}}
+@media (min-width:700px){
+  .sandesh .h-cover{width:210px}
+}
+@media (min-width:1000px){
+  .sandesh .hero::before{background:linear-gradient(90deg,rgba(15,22,12,.94) 0%,rgba(15,22,12,.84) 44%,rgba(15,22,12,.4) 74%,rgba(15,22,12,.28) 100%),
+    linear-gradient(180deg,rgba(15,22,12,.55) 0%,transparent 22%,transparent 76%,rgba(15,22,12,.8) 100%)}
+  .sandesh .hero .wrap{grid-template-columns:1fr auto;grid-template-areas:"top cover" "bot cover";justify-items:start;text-align:left;column-gap:90px;row-gap:0;align-items:end;padding-top:174px;padding-bottom:120px}
+  .sandesh .hero .h-bot{align-self:start;padding-top:26px}
+  .sandesh .hero .h-cover{align-self:center;width:240px;margin-right:30px}
+  .sandesh .hook{margin:0}
+  .sandesh .hero .ctas, .sandesh .hero .meta{justify-content:flex-start}
+}
+
+/* ── 2 WHERE IT BEGAN: Dayton ──────────────────────────────── */
+.sandesh .dayton{background:var(--paper)}
+.sandesh .dayton .grid{display:grid;gap:40px}
+.sandesh .dayton .photo{margin:0;background:#fff;padding:10px 10px 14px;box-shadow:0 22px 50px rgba(29,26,20,.2);transform:rotate(-.8deg)}
+.sandesh .dayton .photo img{width:100%}
+.sandesh .dayton .photo figcaption{font-size:.9rem;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
+.sandesh .dayton .lede{color:var(--ink-2);font-size:1.08rem}
+/* museum index card */
+.sandesh .idx{position:relative;margin-top:34px;background:#fffdf6;border-radius:3px;box-shadow:0 14px 34px rgba(29,26,20,.16),0 0 0 1px rgba(29,26,20,.05);padding:14px 20px 40px;transform:rotate(.6deg)}
+.sandesh .idx-src{font-family:var(--type);font-size:.8rem;line-height:1.5;padding-bottom:10px;border-bottom:2px solid var(--rose);color:var(--ink-2)}
+div.sandesh[lang=hi] .idx-src{font-family:var(--hi-body);font-size:.86rem}
+.sandesh .idx-src a{text-decoration:none}
+.sandesh .idx-src a:hover{text-decoration:underline}
+.sandesh .idx-t{margin-top:10px;font-family:var(--type);font-size:.95rem;line-height:32px;color:#2a251c;
+  background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(143,176,196,.6) 31px 32px)}
+div.sandesh[lang=hi] .idx-t{font-family:var(--hi-display);font-size:1.06rem;line-height:34px;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(143,176,196,.6) 33px 34px)}
+.sandesh .idx::after{content:"";position:absolute;bottom:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.sandesh .seed{max-width:860px;margin:64px auto 0;text-align:center}
+.sandesh .seed p{font-family:var(--display);font-size:clamp(1.18rem,3.6vw,1.55rem);line-height:1.62;color:var(--moss-800)}
+div.sandesh[lang=en] .seed p{font-style:italic;font-weight:500}
+.sandesh .seed p::before{content:"“";color:var(--rose)} .sandesh .seed p::after{content:"”";color:var(--rose)}
+.sandesh .seed cite, .sandesh .blurb cite, .sandesh .lead-q cite, .sandesh .cover-line cite{display:block;font-style:normal;font-size:.88rem;line-height:1.55;color:var(--muted);margin-top:14px}
+@media (min-width:1000px){
+  .sandesh .dayton .grid{grid-template-columns:6fr 5fr;gap:70px;align-items:start}
+  .sandesh .dayton .photo{margin-top:12px}
+}
+
+/* ── 3 THE TITLE STORY ─────────────────────────────────────── */
+.sandesh .story{background:radial-gradient(ellipse at 50% 0%,#33492a 0%,var(--moss-900) 60%),var(--moss-900);color:var(--paper);overflow:hidden}
+.sandesh .story .big{font-family:var(--display);font-size:clamp(1.2rem,3.8vw,1.7rem);line-height:1.72;max-width:900px;margin:28px auto 0;text-align:center;color:rgba(244,238,224,.95)}
+div.sandesh[lang=en] .story .big{font-weight:500}
+.sandesh .cast{display:grid;grid-template-columns:1fr;gap:12px;margin-top:26px}
+.sandesh .who{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(226,179,74,.28);border-radius:4px;padding:16px;background:rgba(255,255,255,.025)}
+.sandesh .who .ic{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,179,74,.5);color:var(--ochre)}
+.sandesh .who .ic svg{width:32px;height:32px}
+.sandesh .who h4{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.3;color:var(--paper)}
+div.sandesh[lang=en] .who h4{font-weight:600}
+.sandesh .who p{font-size:.94rem;line-height:1.55;color:rgba(244,238,224,.8);margin-top:4px}
+.sandesh .moves{list-style:none;display:grid;gap:10px;margin-top:26px}
+.sandesh .moves li{display:flex;align-items:center;gap:16px;padding:14px 18px;border-left:2px solid var(--ochre);background:rgba(0,0,0,.16)}
+.sandesh .moves .n{font-family:var(--en-display);font-weight:600;font-size:1.9rem;line-height:1;color:var(--ochre)}
+.sandesh .moves b{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.35}
+div.sandesh[lang=en] .moves b{font-weight:600}
+@media (min-width:700px){
+  .sandesh .cast{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (min-width:1000px){
+  .sandesh .cast{grid-template-columns:repeat(4,1fr);gap:20px}
+  .sandesh .who{flex-direction:column;align-items:center;text-align:center;padding:24px 18px 22px}
+  .sandesh .moves{grid-template-columns:repeat(3,1fr);gap:18px}
+}
+/* the stylised flight path (not a map) */
+.sandesh .route-fig{position:relative;margin:56px auto 0;max-width:1040px}
+/* phones/tablets: the flight runs down the middle, place names alternate outwards so the trail never crosses a label */
+.sandesh .route{list-style:none;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;row-gap:24px;padding:6px 0}
+.sandesh .route li{display:flex;align-items:center;gap:12px;grid-column:1;justify-self:end;flex-direction:row-reverse;text-align:right;margin-right:24px}
+.sandesh .route li:nth-child(even){grid-column:2;justify-self:start;flex-direction:row;text-align:left;margin:0 0 0 24px}
+.sandesh .route li:nth-child(1){grid-row:1} .sandesh .route li:nth-child(2){grid-row:2} .sandesh .route li:nth-child(3){grid-row:3}
+.sandesh .route li:nth-child(4){grid-row:4} .sandesh .route li:nth-child(5){grid-row:5} .sandesh .route li:nth-child(6){grid-row:6}
+.sandesh .route li.far:nth-child(n){margin-top:44px}
+.sandesh .route .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--ochre);background:var(--moss-900);transition:background .35s,box-shadow .35s}
+.sandesh .route li.on .dot{background:var(--ochre);box-shadow:0 0 0 6px rgba(226,179,74,.16)}
+.sandesh .route .lbl{font-family:var(--display);font-size:1.2rem;line-height:1.3;color:rgba(244,238,224,.62);transition:color .35s}
+div.sandesh[lang=en] .route .lbl{font-weight:600}
+.sandesh .route li.on .lbl{color:var(--paper)}
+.sandesh .route .lbl small{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--ochre-soft)}
+div.sandesh.no-js .route li .dot{background:var(--ochre)}
+div.sandesh.no-js .route li .lbl{color:var(--paper)}
+@media (min-width:1000px){
+  .sandesh .route-fig{margin-top:70px}
+  .sandesh .route{grid-template-columns:repeat(4,1fr) 1.7fr 1.7fr;height:250px;row-gap:0;padding:0}
+  .sandesh .route li:nth-child(n){grid-row:1;grid-column:auto;flex-direction:column;justify-self:center;align-self:end;text-align:center;gap:10px;margin:0}
+  .sandesh .route li:nth-child(even){align-self:start;flex-direction:column-reverse}
+  .sandesh .route li.far:nth-child(n){margin-top:0}
+}
+
+/* ── 3b THE OPENING PAGE: letter paper ─────────────────────── */
+.sandesh .opening{background:var(--paper)}
+.sandesh .letter{position:relative;max-width:760px;margin:44px auto 0;background:#fffdf7;padding:34px 22px 34px;box-shadow:0 30px 60px rgba(29,26,20,.18),0 0 0 1px rgba(29,26,20,.06);transform:rotate(-.35deg)}
+.sandesh .letter::before{content:"";position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;background:linear-gradient(180deg,transparent,rgba(29,26,20,.05) 45%,rgba(255,255,255,.7) 55%,transparent);pointer-events:none}
+.sandesh .letter .lh{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--rose-ink);border-bottom:1px solid var(--line);padding-bottom:8px;font-family:var(--body)}
+.sandesh .letter h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.3;text-align:center;color:var(--moss-700);margin:22px 0 10px}
+div.sandesh[lang=en] .letter h3{font-style:italic;font-weight:500}
+.sandesh .letter .t{font-size:1.08rem;line-height:36px;text-indent:1.6em;color:#2a251c;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(143,176,196,.32) 35px 36px)}
+div.sandesh[lang=hi] .letter .t{font-family:var(--hi-display);font-size:1.16rem;line-height:38px;background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(143,176,196,.32) 37px 38px)}
+div.sandesh[lang=en] .letter .t{font-size:1.16rem}
+.sandesh .letter .from{margin-top:20px;font-size:.88rem;line-height:1.5;color:var(--muted);text-align:right}
+.sandesh .opening .after{text-align:center;margin-top:36px}
+.sandesh .blurb{max-width:860px;margin:70px auto 0;text-align:center;padding-top:40px;border-top:1px solid var(--line)}
+.sandesh .blurb p{font-family:var(--display);font-size:clamp(1.12rem,3.4vw,1.45rem);line-height:1.72;color:var(--moss-800)}
+div.sandesh[lang=en] .blurb p{font-style:italic;font-weight:500}
+.sandesh .tr{display:inline-block;font-family:var(--en-body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:10px;padding:0 7px;margin-left:6px;vertical-align:1px;opacity:.85}
+@media (min-width:700px){.sandesh .letter{padding:46px 56px 42px}}
+
+/* ── 4 THREE SLIPS: brass capsules ─────────────────────────── */
+.sandesh .slips{background:radial-gradient(ellipse at 50% 0%,var(--slate-700) 0%,var(--slate-900) 62%),var(--slate-900);color:var(--paper)}
+.sandesh .caps{display:grid;gap:44px;margin-top:52px;justify-items:center}
+.sandesh .cap-item{display:flex;flex-direction:column;align-items:center;width:100%;max-width:380px}
+.sandesh .capsule{background:none;border:0;color:var(--paper);display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 10px;border-radius:8px;width:100%}
+.sandesh .capsule:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.sandesh .tube{position:relative;display:block;width:176px;height:40px;margin-right:24px;border-radius:20px 7px 7px 20px;
+  background:linear-gradient(180deg,var(--brass-1) 0%,var(--brass-2) 16%,var(--brass-3) 36%,var(--brass-4) 47%,var(--brass-3) 58%,var(--brass-2) 80%,var(--brass-1) 100%);
+  box-shadow:0 12px 24px rgba(0,0,0,.45);transition:transform .3s ease}
+.sandesh .tube::before{content:"";position:absolute;left:34px;top:-2px;bottom:-2px;width:9px;border-radius:2px;background:linear-gradient(180deg,#3d2c0a,#8a6420 30%,#d8b25a 48%,#8a6420 70%,#3d2c0a)}
+.sandesh .tube::after{content:"";position:absolute;left:12px;right:30px;top:9px;height:3px;border-radius:2px;background:rgba(255,248,220,.55);filter:blur(.5px)}
+.sandesh .tube .lid{position:absolute;right:-28px;top:-3px;width:34px;height:46px;border-radius:4px 13px 13px 4px;
+  background:linear-gradient(180deg,var(--brass-1) 0%,#7f5c1c 16%,#cfa74f 38%,#f6e2a8 48%,#cfa74f 60%,#7f5c1c 82%,var(--brass-1) 100%);
+  box-shadow:-2px 0 0 rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.sandesh .tube .loop{position:absolute;left:58px;top:-12px;width:16px;height:14px;border:2.5px solid var(--brass-2);border-bottom:0;border-radius:9px 9px 0 0}
+.sandesh .capsule:hover .tube{transform:translateY(-2px) rotate(-1.5deg)}
+.sandesh .is-open .tube .lid{transform:translateX(18px) translateY(10px) rotate(28deg)}
+.sandesh .capsule .lab{font-family:var(--display);font-size:1.3rem;line-height:1.35;text-align:center}
+div.sandesh[lang=en] .capsule .lab{font-weight:600}
+.sandesh .capsule .act{font-family:var(--body);font-size:.86rem;color:var(--ochre-soft);border-bottom:1px dotted rgba(241,214,143,.6)}
+div.sandesh.no-js .capsule .act{display:none}   /* without JS every slip is simply shown open */
+div.sandesh.no-js .capsule{cursor:default}
+.sandesh .spoil{display:inline-block;margin-left:8px;font-family:var(--en-body);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--rose);color:var(--ink);padding:1px 9px;border-radius:10px;vertical-align:3px}
+div.sandesh[lang=hi] .spoil{font-family:var(--hi-body);letter-spacing:0;text-transform:none;font-size:.78rem;vertical-align:2px}
+.sandesh .slip{width:100%;margin-top:4px}
+.sandesh .slip[hidden]{display:none}
+.sandesh .paper{position:relative;padding:26px 24px 36px;color:#2a2418;background:#f5edd6;
+  background-image:linear-gradient(180deg,rgba(80,60,20,.14),transparent 16px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.sandesh .slip:not(.sp), .sandesh .anyway{filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}  /* the torn-edge mask clips box-shadow, so the shadow sits on the parent */
+.sandesh .slip.open > .paper, .sandesh .anyway[open] .paper{animation:sd-unroll .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sd-unroll{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0 0 -2% 0);transform:none}}
+.sandesh .paper .msg{font-family:var(--type);font-size:1.02rem;line-height:1.75}
+div.sandesh[lang=hi] .paper .msg{font-family:var(--hi-display);font-size:1.24rem;line-height:1.75}
+div.sandesh[lang=hi] .paper .msg[lang=en]{font-family:var(--type);font-size:1.02rem}
+.sandesh .paper .msg.roman{font-family:var(--en-display);font-style:italic;font-weight:600;font-size:1.32rem;line-height:1.45}
+.sandesh .paper .sig{display:block;text-align:right;margin-top:4px}
+.sandesh .paper .note{font-family:var(--body);font-size:.86rem;line-height:1.5;color:#5b5344;margin-top:12px}
+.sandesh .warn{border:1px dashed rgba(201,136,138,.7);border-radius:4px;padding:14px 16px;font-size:.95rem;line-height:1.55;color:var(--rose-soft);text-align:center}
+.sandesh .anyway{margin-top:12px}
+.sandesh .anyway summary{list-style:none;display:block;width:max-content;margin:0 auto;padding:9px 20px;border-radius:30px;background:var(--rose);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.sandesh .anyway summary::-webkit-details-marker{display:none}
+.sandesh .anyway[open] summary{display:none}
+@media (min-width:1000px){
+  .sandesh .caps{grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
+}
+
+/* ── 5 RACHNA SAMAY ────────────────────────────────────────── */
+.sandesh .rs{background:var(--ivory)}
+.sandesh .rs .grid{display:grid;gap:44px}
+.sandesh .rs-cover{margin:0 auto;width:min(300px,64vw);transform:rotate(-2deg)}
+.sandesh .rs-cover img{width:100%;box-shadow:0 26px 50px rgba(29,26,20,.3),0 0 0 1px rgba(0,0,0,.08)}
+.sandesh .rs .txt > p{margin-top:16px;color:var(--ink-2)}
+.sandesh .lead-q{margin-top:26px;padding:22px 22px 20px;border-left:3px solid var(--ochre);background:var(--paper)}
+.sandesh .lead-q p{font-family:var(--display);font-size:1.22rem;line-height:1.68;color:var(--moss-800)}
+div.sandesh[lang=en] .lead-q p{font-style:italic;font-weight:500;font-size:1.32rem}
+div.sandesh[lang=en] .lead-q p i{font-style:normal}
+.sandesh .lead-q cite{margin-top:10px}
+.sandesh .rs .note{margin-top:18px;font-size:.98rem;color:var(--muted)}
+.sandesh .toc{display:grid;gap:36px;margin-top:64px}
+.sandesh .toc h3{font-family:var(--display);font-weight:400;font-size:1.4rem;color:var(--moss-800);padding-bottom:8px;border-bottom:2px solid var(--moss-700)}
+div.sandesh[lang=en] .toc h3, .sandesh .toc [lang=en] h3{font-family:var(--en-display);font-weight:600}
+.sandesh .toc ol{list-style:none}
+.sandesh .toc li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.sandesh .toc .tt{display:block}
+.sandesh .toc .au{display:block;font-size:.9rem;color:var(--muted)}
+.sandesh .toc .ld{display:none}
+.sandesh .toc .also{margin-top:16px;font-size:.95rem;color:var(--muted)}
+.sandesh .sketch{max-width:440px;margin:56px auto 0;text-align:center}
+.sandesh .sketch img{width:100%;mix-blend-mode:multiply}
+.sandesh .sketch figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+@media (min-width:700px){
+  .sandesh .toc li{display:flex;align-items:baseline;gap:10px}
+  .sandesh .toc .tt{flex:0 1 auto}
+  .sandesh .toc .ld{display:block;flex:1 1 24px;min-width:24px;height:2px;align-self:center;margin-top:8px;background:radial-gradient(circle,var(--ochre) 1px,transparent 1.5px) 0 50%/7px 2px repeat-x}
+  .sandesh .toc .au{flex:0 0 auto;max-width:42%;text-align:right}
+}
+@media (min-width:1000px){
+  .sandesh .rs .grid{grid-template-columns:4fr 7fr;gap:72px;align-items:center}
+  .sandesh .rs-cover{width:300px}
+  .sandesh .toc.two{grid-template-columns:1fr 1fr;gap:56px}
+}
+
+/* ── 6 CRITICS ─────────────────────────────────────────────── */
+.sandesh .critics{background:radial-gradient(ellipse at 50% 0%,#2a2419 0%,#15120d 66%),#15120d;color:var(--paper)}
+.sandesh .cover-line{max-width:920px;margin:40px auto 0;text-align:center;padding:30px 0;border-top:1px solid rgba(226,179,74,.3);border-bottom:1px solid rgba(226,179,74,.3)}
+.sandesh .cover-line p{font-family:var(--display);font-size:clamp(1.3rem,4vw,2.05rem);line-height:1.55;color:#fbf3dc}
+div.sandesh[lang=en] .cover-line p{font-style:italic;font-weight:500}
+div.sandesh[lang=en] .cover-line p i{font-style:normal}
+.sandesh .dark .seed cite, .sandesh .dark .cover-line cite{color:var(--ochre-soft)}
+.sandesh .qgrid{margin-top:56px;column-gap:26px}
+.sandesh .qc{break-inside:avoid;margin:0 0 24px;padding:26px 22px 22px;background:rgba(244,238,224,.04);border:1px solid rgba(226,179,74,.22);border-top:3px solid var(--rose);border-radius:3px}
+.sandesh .qc blockquote p{font-family:var(--display);font-size:1.16rem;line-height:1.66;color:rgba(244,238,224,.95)}
+div.sandesh[lang=en] .qc blockquote p{font-size:1.24rem;font-weight:500;font-style:italic}
+.sandesh .qc blockquote p::before{content:"“";color:var(--rose)} .sandesh .qc blockquote p::after{content:"”";color:var(--rose)}
+.sandesh .qc blockquote p + p{margin-top:16px;padding-top:16px;border-top:1px dotted rgba(226,179,74,.4)}
+.sandesh .qc figcaption{margin-top:18px;font-size:.86rem;line-height:1.5;color:rgba(244,238,224,.7)}
+.sandesh .qc figcaption b{display:block;font-size:1rem;color:var(--ochre);font-weight:600}
+.sandesh .qc figcaption span{display:block}
+@media (min-width:760px){.sandesh .qgrid{columns:2}}
+@media (min-width:1100px){.sandesh .qgrid{columns:3}}
+
+/* ── 7 THE NINE STORIES: a rack of pigeonholes ─────────────── */
+.sandesh .stories{background:var(--paper)}
+.sandesh .holes{list-style:none;display:grid;grid-template-columns:1fr;gap:9px;margin-top:48px;padding:9px;border-radius:4px;
+  background:linear-gradient(135deg,#7b5a32,#5a3f1f);box-shadow:0 24px 50px rgba(29,26,20,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.sandesh .hole{position:relative;display:flex;flex-direction:column;background:#faf5e8;padding:22px 20px 20px;
+  box-shadow:inset 0 12px 16px -10px rgba(40,25,8,.5),inset 0 -1px 0 rgba(0,0,0,.06)}
+.sandesh .hole .hd{display:flex;justify-content:space-between;align-items:center}
+.sandesh .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 8px;border-radius:3px;font-family:var(--en-display);font-weight:600;font-size:1.05rem;color:#3a2a0c;
+  background:linear-gradient(180deg,#f3dc9a,#c99a3f 55%,#a77a26);box-shadow:0 1px 2px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.sandesh .hole .pg{font-size:.82rem;color:var(--muted);font-family:var(--body)}
+.sandesh .hole h3{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.3;color:var(--moss-800);margin-top:12px}
+div.sandesh[lang=en] .hole h3{font-weight:600;font-size:1.5rem;line-height:1.2}
+.sandesh .hole .epi{margin-top:10px;font-family:var(--hi-display);font-size:.9rem;line-height:1.65;color:var(--rose-ink);padding-left:10px;border-left:2px solid var(--rose-soft)}
+.sandesh .hole .open{margin-top:12px;font-size:.98rem;line-height:1.7;color:var(--ink-2)}
+div.sandesh[lang=en] .hole .open{font-size:1.05rem;line-height:1.55}
+.sandesh .hole .nt{margin-top:12px;font-style:italic;color:var(--muted)}
+.sandesh .hole .hook-l{margin-top:10px;font-style:italic;color:var(--rose-ink);font-size:.95rem;line-height:1.5}
+div.sandesh[lang=hi] .hole .hook-l{font-style:normal;font-family:var(--hi-display)}
+.sandesh .badge{margin-top:auto;padding-top:14px}
+.sandesh .badge span{display:inline-block;font-size:.78rem;line-height:1.5;background:var(--slate-soft);color:var(--slate-900);padding:2px 10px;border-radius:12px}
+.sandesh .hole-note{margin-top:18px;text-align:center;font-size:.86rem;color:var(--muted)}
+@media (min-width:700px){.sandesh .holes{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
+@media (min-width:1000px){.sandesh .holes{grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}.sandesh .hole{padding:26px 24px 22px}}
+
+/* ── 8 TRANSLATIONS ────────────────────────────────────────── */
+.sandesh .trans{background:var(--slate-900);color:var(--paper)}
+.sandesh .tgrid{display:grid;gap:22px;margin-top:48px}
+.sandesh .tl{border:1px solid rgba(143,176,196,.35);border-radius:4px;padding:26px 22px;background:rgba(255,255,255,.03)}
+.sandesh .tlang{font-family:var(--en-body);text-transform:uppercase;letter-spacing:.2em;font-size:.74rem;font-weight:600;color:var(--slate)}
+div.sandesh[lang=hi] .tlang{font-family:var(--hi-body);letter-spacing:.04em;text-transform:none;font-size:.95rem}
+.sandesh .tl h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.35;margin-top:4px}
+div.sandesh[lang=en] .tl h3{font-weight:600}
+.sandesh .tl p{color:rgba(244,238,224,.86);margin-top:12px;font-size:.98rem}
+.sandesh .tlist{list-style:none;margin-top:18px}
+.sandesh .tlist li{padding:10px 0;border-top:1px dotted rgba(143,176,196,.45);font-size:.96rem;color:rgba(244,238,224,.9)}
+.sandesh .tlist b{color:var(--slate-soft);font-weight:600}
+.sandesh .ur{display:inline-block;font-family:var(--urdu);font-size:1.25em;line-height:2;margin-left:12px;color:var(--ochre-soft)}
+@media (min-width:1000px){.sandesh .tgrid{grid-template-columns:3fr 2fr;gap:28px;align-items:start}.sandesh .tl{padding:32px 30px}}
+
+/* ── 9 WINGS OF EMPIRE: behind a seal ──────────────────────── */
+.sandesh .wings{background:var(--rosepaper)}
+.sandesh .gate{margin-top:36px}
+.sandesh .gate > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;max-width:620px;margin:0 20px;padding:18px 20px;background:#fffaf4;border:1px solid var(--line);border-radius:4px;box-shadow:0 14px 30px rgba(29,26,20,.12);font-family:var(--display);font-size:1.12rem;line-height:1.45;color:var(--moss-800)}
+div.sandesh[lang=en] .gate > summary{font-weight:600;font-size:1.2rem}
+.sandesh .gate > summary::-webkit-details-marker{display:none}
+.sandesh .gate > summary:hover{box-shadow:0 18px 36px rgba(29,26,20,.18)}
+.sandesh .seal{flex:none;position:relative;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d99a99,#a04a4d 58%,#7a2f33);box-shadow:0 3px 8px rgba(122,47,51,.45),inset 0 0 0 5px rgba(0,0,0,.08)}
+.sandesh .seal::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed rgba(255,235,230,.75)}
+.sandesh .gate[open] .seal{background:radial-gradient(circle at 35% 30%,#e9c0bf,#b8696b 58%,#8e4f52);opacity:.7}
+.sandesh .cap-line{text-align:center;margin:26px 20px 0;font-size:.95rem;color:var(--muted)}
+.sandesh .strip-wrap{position:relative;margin-top:24px}
+.sandesh .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2 + 28px)) 22px;scrollbar-width:none}
+.sandesh .strip::-webkit-scrollbar{display:none}
+.sandesh .plate{flex:0 0 auto;width:min(540px,82vw);scroll-snap-align:center;background:#fff;padding:8px 8px 12px;border:0;text-align:left;color:var(--ink);box-shadow:0 16px 36px rgba(29,26,20,.22);transition:transform .3s}
+.sandesh .plate:hover{transform:translateY(-5px)}
+.sandesh .plate img{width:100%}
+.sandesh .plate span{display:block;margin-top:8px;font-size:.95rem;line-height:1.4}
+.sandesh .plate span b{font-family:var(--en-display);font-weight:600;color:var(--rose-ink);margin-right:4px}
+.sandesh .plate span i{font-style:normal}
+.sandesh .arrows{display:flex;justify-content:center;gap:14px;margin-top:6px}
+.sandesh .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);background:#fffaf4;color:var(--rose-ink);font-size:1.2rem}
+.sandesh .arrows button:hover{background:var(--rose);color:var(--ink)}
+@media (min-width:700px){.sandesh .gate > summary{margin:0 auto;padding:20px 26px;font-size:1.22rem}}
+/* lightbox */
+.sandesh dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto;color:inherit}
+.sandesh dialog::backdrop{background:rgba(10,12,9,.86)}
+.sandesh .lb{width:min(1200px,96vw);max-height:96vh;display:flex;flex-direction:column;align-items:center}
+.sandesh .lb img{max-height:80vh;width:auto;max-width:100%;border:6px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sandesh .lb p{color:var(--paper);margin-top:12px;text-align:center;font-family:var(--en-body);font-size:1rem}
+.sandesh .lb p b{color:var(--ochre);margin-right:4px}
+.sandesh .lb p i{font-style:normal}
+.sandesh .lb .lbnav{display:flex;gap:12px;margin-top:10px}
+.sandesh .lb button{background:rgba(244,238,224,.1);border:1px solid rgba(244,238,224,.35);color:var(--paper);padding:8px 18px;border-radius:30px;min-height:42px}
+
+/* ── 10 THE COVER PAINTING: HOME ───────────────────────────── */
+.sandesh .home{background:linear-gradient(180deg,var(--moss-900),var(--moss-950));color:var(--paper)}
+.sandesh .home .grid{display:grid;gap:36px}
+.sandesh .painting{margin:0}
+.sandesh .painting img{width:100%;box-shadow:0 30px 70px rgba(0,0,0,.55);outline:1px solid rgba(226,179,74,.25);outline-offset:6px}
+.sandesh .painting figcaption{font-size:.9rem;color:rgba(244,238,224,.72);margin-top:16px}
+.sandesh .home .txt > p{margin-top:16px;color:rgba(244,238,224,.9)}
+.sandesh .home .ded{margin-top:26px;padding-top:18px;border-top:1px dotted rgba(226,179,74,.55);font-family:var(--display);font-size:1.18rem;color:var(--ochre-soft)}
+div.sandesh[lang=en] .home .ded{font-style:italic;font-size:1.3rem}
+@media (min-width:1000px){.sandesh .home .grid{grid-template-columns:7fr 5fr;gap:64px;align-items:center}}
+
+/* ── 11 AUTHOR ─────────────────────────────────────────────── */
+.sandesh .author{background:var(--paper)}
+.sandesh .author .row{display:grid;gap:40px}
+.sandesh .author figure{max-width:420px;width:100%;margin:0 auto}
+.sandesh .author figure img{width:100%;border:8px solid #fff;box-shadow:0 26px 60px rgba(29,26,20,.24);transform:rotate(1deg)}
+.sandesh .author p{margin-top:16px;color:var(--ink-2)}
+.sandesh .author .links{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px}
+.sandesh .author .links a{color:var(--moss-700);font-weight:600;text-decoration-color:rgba(46,65,38,.35);text-underline-offset:4px}
+@media (min-width:1000px){.sandesh .author .row{grid-template-columns:5fr 7fr;gap:72px;align-items:center}}
+
+/* ── 12 STAGE: photographs · news · videos · events ────────── */
+.sandesh .stage{background:var(--ivory);border-top:1px solid var(--line)}
+.sandesh .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px}
+.sandesh .tabs button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;border-radius:30px;font-size:.98rem;min-height:42px}
+.sandesh .tabs button[aria-selected=true]{background:var(--moss-700);border-color:var(--moss-700);color:var(--paper)}
+.sandesh .panel{margin-top:36px}
+.sandesh .panel[hidden]{display:none}
+.sandesh .slot{border:1.5px dashed var(--ochre-ink);border-radius:4px;background:repeating-linear-gradient(135deg,rgba(226,179,74,.07) 0 12px,transparent 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ochre-ink);padding:18px;gap:8px}
+.sandesh .slot svg{width:32px;height:32px;opacity:.75}
+.sandesh .slot b{font-family:var(--display);font-weight:400;font-size:1.08rem;color:var(--moss-800)}
+div.sandesh[lang=en] .slot b{font-weight:600}
+.sandesh .slot small{font-size:.84rem;color:var(--muted);line-height:1.4}
+.sandesh .photos{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:12px}
+.sandesh .photos .slot:first-child{grid-column:span 2;grid-row:span 2}
+.sandesh .news{display:grid;grid-template-columns:1fr;gap:18px}
+.sandesh .news article{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.sandesh .news article .src{font-family:var(--en-body);letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--rose-ink)}
+div.sandesh[lang=hi] .news article .src{letter-spacing:0;text-transform:none;font-family:var(--hi-body);font-size:.86rem}
+.sandesh .news article h4{font-family:var(--display);font-weight:400;font-size:1.28rem;line-height:1.35;color:var(--moss-800)}
+div.sandesh[lang=en] .news article h4{font-weight:600}
+.sandesh .news article p{font-size:.95rem;color:var(--muted);flex:1}
+.sandesh .news article a{color:var(--moss-700);font-weight:600;text-decoration:none;font-size:.92rem}
+.sandesh .news article.ph-card{border-style:dashed;border-color:var(--ochre-ink);background:repeating-linear-gradient(135deg,rgba(226,179,74,.06) 0 12px,transparent 12px 24px)}
+.sandesh .news article.ph-card a{color:var(--muted);pointer-events:none}
+.sandesh .videos{display:grid;grid-template-columns:1fr;gap:20px}
+.sandesh .videos .slot{aspect-ratio:16/9;background:linear-gradient(135deg,var(--moss-900),var(--moss-700));border-color:rgba(226,179,74,.55);color:var(--ochre-soft)}
+.sandesh .videos .slot b{color:var(--paper)}
+.sandesh .videos .slot small{color:rgba(244,238,224,.75)}
+.sandesh .videos .slot .play{width:62px;height:62px;border-radius:50%;border:2px solid var(--ochre);display:flex;align-items:center;justify-content:center}
+.sandesh .events{display:grid;gap:14px;max-width:860px;margin:0 auto}
+.sandesh .ev{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;background:#fff;border:1px dashed var(--ochre-ink);border-radius:4px;padding:16px 18px}
+.sandesh .ev .dt{text-align:center;border-right:1px solid var(--line);padding-right:14px;color:var(--rose-ink);font-family:var(--en-display);font-weight:600;font-size:1.5rem;line-height:1.1}
+.sandesh .ev .dt small{display:block;font-family:var(--en-body);font-size:.76rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+div.sandesh[lang=hi] .ev .dt small{font-family:var(--hi-body);letter-spacing:0;text-transform:none}
+.sandesh .ev h4{font-family:var(--display);font-weight:400;font-size:1.18rem;color:var(--moss-800)}
+div.sandesh[lang=en] .ev h4{font-weight:600}
+.sandesh .ev p{font-size:.92rem;color:var(--muted)}
+.sandesh .ev .go{grid-column:2;font-size:.88rem;color:var(--muted)}
+.sandesh .stage .ask{text-align:center;margin-top:32px;color:var(--muted);font-size:.98rem}
+.sandesh .stage .ask a{color:var(--moss-700);font-weight:600}
+@media (min-width:700px){
+  .sandesh .photos{grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+  .sandesh .videos{grid-template-columns:repeat(2,1fr);gap:24px}
+  .sandesh .ev{grid-template-columns:96px 1fr auto;gap:22px;padding:18px 22px}
+  .sandesh .ev .go{grid-column:auto}
+}
+@media (min-width:1000px){.sandesh .news{grid-template-columns:repeat(3,1fr);gap:20px}}
+
+/* ── 13 BUY & SHARE: the flight comes home ─────────────────── */
+.sandesh .buy{background:radial-gradient(ellipse at 30% 10%,#3a5230 0%,var(--moss-900) 64%),var(--moss-900);color:var(--paper);padding:96px 0 90px;overflow:hidden;isolation:isolate}
+.sandesh .buy::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:radial-gradient(circle,rgba(226,179,74,.16) 1px,transparent 1.6px) 0 0/22px 22px}
+.sandesh .buy .row{display:grid;gap:40px;justify-items:center;text-align:center;max-width:960px;margin:0 auto}
+.sandesh .mini-wrap{position:relative;padding-top:34px}
+.sandesh .buy .mini{width:160px;box-shadow:0 26px 50px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.sandesh .buy .ctas{margin-top:24px;justify-content:center}
+.sandesh .buy .price{margin-top:14px;font-size:.95rem;color:rgba(244,238,224,.75)}
+.sandesh .buy .price a{color:var(--ochre)}
+.sandesh .share{margin-top:30px;padding-top:22px;border-top:1px solid rgba(226,179,74,.22)}
+.sandesh .share p{font-size:.98rem;color:rgba(244,238,224,.85)}
+.sandesh .share .sh{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.sandesh .share .sh a, .sandesh .share .sh button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;min-height:42px;border-radius:30px;border:1px solid rgba(244,238,224,.38);background:none;color:var(--paper);text-decoration:none;font-size:.92rem;font-family:var(--en-body)}
+.sandesh .share .sh a:hover, .sandesh .share .sh button:hover{background:var(--ochre);color:var(--ink);border-color:var(--ochre)}
+.sandesh .share .sh svg{width:16px;height:16px}
+.sandesh .review{margin-top:20px;font-size:.95rem;color:rgba(244,238,224,.75)}
+.sandesh .review a{color:var(--ochre)}
+@media (min-width:1000px){
+  .sandesh .buy{padding:120px 0}
+  .sandesh .buy .row{grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:72px;align-items:center}
+  .sandesh .buy .mini{width:200px}
+  .sandesh .buy .ctas, .sandesh .share .sh{justify-content:flex-start}
+}
+
+/* ── 14 PRESS & DETAILS ────────────────────────────────────── */
+.sandesh .press{background:var(--paper)}
+.sandesh .press .row{display:grid;gap:40px;margin-top:40px;align-items:start}
+.sandesh table.spec{width:100%;border-collapse:collapse;font-size:.98rem}
+.sandesh table.spec th{text-align:left;font-weight:500;color:var(--muted);padding:11px 14px 11px 0;width:36%;vertical-align:top;border-bottom:1px solid var(--line)}
+.sandesh table.spec td{padding:11px 0;border-bottom:1px solid var(--line)}
+.sandesh .kit{background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:26px 22px}
+.sandesh .kit h3{font-family:var(--display);font-weight:400;font-size:1.4rem;color:var(--moss-800)}
+div.sandesh[lang=en] .kit h3{font-weight:600}
+.sandesh .kit ul{list-style:none;margin-top:14px}
+.sandesh .kit li{padding:12px 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.sandesh .kit li a{color:var(--moss-700);font-weight:600}
+.sandesh .kit li small{display:block;color:var(--muted);font-size:.85rem;font-family:var(--en-body)}
+.sandesh .kit li.soon{color:var(--muted)}
+.sandesh .kit li.soon span{font-size:.75rem;background:var(--paper-2);padding:1px 8px;border-radius:10px;margin-left:6px;font-family:var(--en-body)}
+div.sandesh[lang=hi] .kit li.soon span{font-family:var(--hi-body)}
+@media (min-width:1000px){.sandesh .press .row{grid-template-columns:7fr 5fr;gap:60px}.sandesh .kit{padding:30px 28px}}
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+.sandesh .foot{background:#15120d;color:rgba(244,238,224,.72);padding:56px 0 96px;font-family:var(--en-body);font-size:.98rem}
+.sandesh .foot .wrap{display:flex;flex-direction:column;align-items:stretch}
+.sandesh .foot-top{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sandesh .foot-logo{display:inline-flex;align-items:center;line-height:0}
+.sandesh .foot-logo img{height:36px;width:auto;display:block}
+.sandesh .foot-bio{max-width:520px;margin:16px auto 0;color:rgba(244,238,224,.82);line-height:1.55;font-size:19px}
+.sandesh .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;margin-top:26px;font-size:18px}
+.sandesh .foot-nav a{color:var(--paper);text-decoration:none;opacity:.88;transition:opacity .2s,color .2s}
+.sandesh .foot-nav a:hover{opacity:1;color:var(--ochre)}
+.sandesh .foot .social{margin-top:24px;justify-content:center;gap:22px}
+.sandesh .foot .social svg{width:21px;height:21px}
+.sandesh .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:42px;padding-top:22px;border-top:1px solid rgba(244,238,224,.18);font-size:16px;color:rgba(244,238,224,.65)}
+.sandesh .foot-bottom a{color:var(--ochre);text-decoration:none}
+.sandesh .foot-bottom a:hover{text-decoration:underline}
+@media (min-width:700px){.sandesh .foot{padding-bottom:28px}}
+
+/* ── MOBILE BUY BAR ────────────────────────────────────────── */
+.sandesh .buybar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(15,22,12,.96);color:var(--paper);box-shadow:0 -6px 20px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .3s ease}
+.sandesh .buybar.show{transform:none}
+.sandesh .buybar .t{font-family:var(--display);font-size:1.04rem;line-height:1.2}
+.sandesh .buybar .t small{display:block;font-family:var(--en-body);font-size:.8rem;opacity:.72}
+div.sandesh[lang=hi] .buybar .t small{font-family:var(--hi-body)}
+.sandesh .buybar a{background:var(--ochre);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 20px;border-radius:2px;white-space:nowrap}
+@media (min-width:700px){.sandesh .buybar{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  div.sandesh, .sandesh *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .sandesh .rv{opacity:1;transform:none}
+}
+/* without JavaScript: the menu is simply shown, and every stage panel is open */
+div.sandesh.no-js .menu-btn{display:none}
+div.sandesh.no-js .topnav{display:flex;flex-wrap:wrap;position:static;flex-direction:row;gap:4px 18px;background:none;border:0;padding:0}
+div.sandesh.no-js .topnav a{padding:8px 0}
+div.sandesh.no-js .panel[hidden]{display:block}
+div.sandesh.no-js [role=tablist]{display:none}
